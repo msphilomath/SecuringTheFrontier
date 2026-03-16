@@ -1,0 +1,1927 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Securing the Frontier | Microsoft ISD Security</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+</head>
+<body>
+
+<!-- ====== HEADER ====== -->
+<header class="site-header">
+  <div class="header-left">
+    <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+    <div class="ms-logo"><span></span><span></span><span></span><span></span></div>
+    <span class="header-title">
+      Microsoft ISD<span class="divider">|</span>
+      <span class="full-title">Securing the Frontier</span>
+    </span>
+  </div>
+  <div class="header-right">
+    <a href="talk-script.html" target="_blank" class="header-btn" id="talk-script-toggle" style="text-decoration:none">🎬 Script</a>
+    <button class="header-btn" id="save-session">💾 Save</button>
+    <button class="header-btn" id="load-session">📂 Load</button>
+    <button class="header-btn" id="notes-toggle">📝 Notes</button>
+  </div>
+</header>
+
+<!-- ====== SIDEBAR ====== -->
+<nav class="sidebar">
+  <div class="sidebar-progress">
+    <div class="sidebar-progress-label">Reading Progress</div>
+    <div class="sidebar-progress-bar">
+      <div class="sidebar-progress-fill"></div>
+    </div>
+  </div>
+  <ul class="sidebar-nav">
+    <li class="nav-group-label">Starting Reading</li>
+    <li><a href="#hero"><span class="nav-icon">🏠</span> Home</a></li>
+    <li><a href="#executive-summary"><span class="nav-number">01</span> Executive Summary</a></li>
+    <li><a href="#frontier-imperative"><span class="nav-number">02</span> Frontier Firm Imperative</a></li>
+    <li><a href="#threat-landscape"><span class="nav-number">03</span> Evolving Threat Landscape</a></li>
+    <li><a href="#security-priorities"><span class="nav-number">04</span> Building Your Secure Frontier</a></li>
+    <li><a href="#horizons"><span class="nav-number">05</span> Phased Implementation</a></li>
+    <li><a href="#case-study"><span class="nav-number">06</span> Case Study: Kantar</a></li>
+    <li><a href="#conclusion"><span class="nav-number">07</span> Conclusion & Next Steps</a></li>
+    <li class="nav-group-label">Deal Qualification</li>
+    <li><a href="deal-qualification.html"><span class="nav-icon">🎯</span> AI-to-Security Deal Finder</a></li>
+    <li class="nav-group-label">Quick Assessment</li>
+    <li><a href="assessment.html"><span class="nav-icon">📋</span> Frontier Firm Assessment</a></li>
+  </ul>
+</nav>
+
+<!-- ====== NOTES PANEL (Sticky) ====== -->
+<aside class="notes-drawer" id="notes-drawer">
+  <div class="notes-drawer-header">
+    <h3>📝 Discussion Notes</h3>
+    <button class="notes-drawer-close" id="notes-drawer-close">✕</button>
+  </div>
+  <textarea class="notes-textarea" id="notes-textarea" placeholder="Type your discussion notes here...&#10;&#10;Notes are saved automatically and persist across sessions."></textarea>
+  <div class="notes-toolbar">
+    <span class="notes-status" id="notes-status"></span>
+    <button class="btn-secondary notes-export-btn" id="export-notes">📤 Export</button>
+    <button class="btn-secondary notes-clear-btn" id="clear-notes">🗑 Clear</button>
+  </div>
+</aside>
+
+<!-- ====== MAIN CONTENT ====== -->
+<main class="main-content">
+
+  <!-- === HERO === -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-particles"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="pulse"></span>
+        Microsoft ISD &middot; Security Services
+      </div>
+      <h1>
+        Securing the "Frontier"
+        <span class="accent">Modern Cybersecurity Strategies for AI‑Driven Organizations</span>
+      </h1>
+      <div class="hero-meta">
+        <span class="hero-meta-item"><span class="dot"></span>Aanya Hagiwara</span>
+        <span class="hero-meta-item"><span class="dot"></span>Security Architect</span>
+        <span class="hero-meta-item"><span class="dot"></span>ISD Custom Solutioning</span>
+        <span class="hero-meta-item"><span class="dot"></span>v2.0</span>
+      </div>
+      <div class="hero-actions">
+        <a href="#executive-summary" class="btn-primary">Start Reading →</a>
+        <a href="#horizons" class="btn-secondary">View Roadmap</a>
+        <a href="deal-qualification.html" class="btn-secondary">🎯 Deal Finder</a>
+        <a href="assessment.html" class="btn-secondary">📋 Quick Assessment</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==============================
+       01 — EXECUTIVE SUMMARY
+       ============================== -->
+  <section class="section" id="executive-summary">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-number">Section 01</div>
+        <h2>Executive Summary
+        </h2>
+      </div>
+      <p class="section-lead">
+        As organizations become "Frontier Firms" by adopting widespread AI and hybrid human-AI teams,
+        building trust in AI systems relies heavily on strong cybersecurity posture.
+      </p>
+      <p>
+        Frontier Firms must adopt Zero Trust, prepare for AI challenges, and continually modernize
+        their security. Modern threats — including AI-specific attacks and traditional vectors like
+        identity compromise and phishing — require a strategic shift to Zero Trust principles and
+        integrated security platforms.
+      </p>
+      <p>
+        Microsoft's internal security transformation and ISD's phased approach demonstrate that identity
+        modernization, robust data protection, secured cloud infrastructure, and AI-driven security
+        operations enable organizations to confidently adopt AI while maintaining compliance and trust.
+      </p>
+
+      <div class="callout success">
+        <div class="callout-title">💡 Key Insight</div>
+        <p>Security is not a blocker but an <strong>enabler</strong> for organizations transforming to be "Frontier Firms".
+        By embedding security into every AI initiative, businesses can mitigate risks, accelerate transformation,
+        and unlock the full potential of AI. Today, <strong>80% of organizations</strong> cite sensitive data loss as their top concern
+        when employees use AI tools, and over half of data breaches stem from insider risks — making proactive data security
+        essential from day one of any AI deployment.</p>
+      </div>
+
+      <h3 class="collapsible-toggle" onclick="this.classList.toggle('collapsed');this.nextElementSibling.classList.toggle('collapsed')">
+        <span class="collapse-icon">▾</span> Key Principles for AI-Era Security
+      </h3>
+      <div class="takeaway-grid collapsible-content">
+        <div class="takeaway">
+          <div class="takeaway-icon">🗣️</div>
+          <div>
+            <h4>Security Is an Enabler, Not a Blocker</h4>
+            <p>Organizations that embed security into every AI initiative don't just mitigate risk — they accelerate adoption. A security-first approach builds the trust needed for AI to scale across the enterprise.</p>
+          </div>
+        </div>
+        <div class="takeaway">
+          <div class="takeaway-icon">🏢</div>
+          <div>
+            <h4>Microsoft Practices What It Preaches</h4>
+            <p>Through the <strong>Secure Future Initiative (SFI)</strong>, Microsoft has made security its #1 company-wide priority. SFI is a multi-year, enterprise-wide transformation launched in late 2023 that ties every employee's performance review to security outcomes, restructures engineering teams around security-first principles, and applies lessons learned from incidents to harden all products and services. For customers, SFI demonstrates that the same security rigor protecting Microsoft's own infrastructure — including AI services like Copilot and Azure OpenAI — is built into the products they deploy.</p>
+          </div>
+        </div>
+        <div class="takeaway">
+          <div class="takeaway-icon">🔗</div>
+          <div>
+            <h4>An Integrated Platform Beats Point Solutions</h4>
+            <p>A unified security platform — such as <strong>Microsoft 365 E5</strong> — provides stronger protection with less complexity and lower cost than managing dozens of disconnected best-of-breed tools. As AI agents join your workforce as non-human identities, this cross-signal integration becomes essential for maintaining visibility and control.</p>
+          </div>
+        </div>
+        <div class="takeaway">
+          <div class="takeaway-icon">📦</div>
+          <div>
+            <h4>Proven Engagement Models to Get Started</h4>
+            <p>Whether it's Identity Modernization, Cloud Security, Data Protection for AI, or SOC Modernization — there are structured, phased approaches to meet you where you are and deliver value fast.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==============================
+       02 — FRONTIER FIRM IMPERATIVE
+       ============================== -->
+  <section class="section" id="frontier-imperative">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-number">Section 02</div>
+        <h2>The Frontier Firm Imperative
+        </h2>
+      </div>
+      <p class="section-lead">
+        "Frontier Firms" are human-led organizations redefining work by seamlessly integrating AI agents
+        into every layer of operations — treating them as digital colleagues rather than just software tools.
+      </p>
+
+      <div class="exec-quote-card">
+        <div class="exec-quote-icon">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="24" fill="#0078d4"/><text x="24" y="30" text-anchor="middle" fill="#fff" font-size="22" font-weight="700">SN</text></svg>
+        </div>
+        <div class="exec-quote-body">
+          <blockquote class="exec-quote-text">
+            "If you're faced with the tradeoff between security and another priority, your answer is clear: <strong>Do security.</strong>"
+          </blockquote>
+          <div class="exec-quote-attr">
+            <span class="exec-quote-name">Satya Nadella</span>
+            <span class="exec-quote-title">Chairman &amp; CEO, Microsoft</span>
+            <a href="https://www.microsoft.com/en-us/security/blog/2024/05/03/security-above-all-else-expanding-microsofts-secure-future-initiative/" target="_blank" rel="noopener noreferrer" class="exec-quote-link">Secure Future Initiative (May 2024) →</a>
+          </div>
+        </div>
+      </div>
+
+      <p>
+        Many companies are on the journey to become a Frontier Firm in the next 2–5 years.
+        Cybersecurity is the <strong>enabler</strong> of AI at scale. Any AI initiative — from deploying
+        Microsoft 365 Copilot to building custom AI agents — must be built on robust security. Otherwise,
+        the very benefits of AI could be undermined by new vulnerabilities and loss of confidence.
+      </p>
+
+      <div class="card-grid">
+        <div class="card">
+          <span class="card-icon">🤝</span>
+          <h4>Trust as Foundation</h4>
+          <p>Whether it's a customer interacting with an AI chatbot or an employee relying on Copilot, all interactions must be established on a foundation of trust.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">⚡</span>
+          <h4>AI at Scale</h4>
+          <p>Cybersecurity enables AI at scale — any AI initiative must be built on robust security to preserve automation, decision-making, and agility benefits.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🤖</span>
+          <h4>AI Agents Need Identity Governance</h4>
+          <p>AI agents are digital employees — each one is a non-human identity with access to sensitive resources. Without proper identity lifecycle management, least-privilege access, and credential-free authentication, every new agent becomes an ungoverned attack surface.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">📣</span>
+          <h4>Copilot Readiness Is Data Readiness</h4>
+          <p>M365 Copilot amplifies existing permission gaps — overshared data becomes instantly discoverable by AI. Organizations must audit permissions, apply sensitivity labels, and configure DLP policies <em>before</em> Copilot rollout.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🔄</span>
+          <h4>Security as Enabler</h4>
+          <p>Instead of thinking security keeps threats out, see it as a catalyst for innovation — "security to drive progress" opens the door to AI's full potential.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==============================
+       03 — EVOLVING THREAT LANDSCAPE
+       ============================== -->
+  <section class="section" id="threat-landscape">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-number">Section 03</div>
+        <h2>Evolving Threat Landscape
+        </h2>
+      </div>
+      <p class="section-lead">
+        Organizations face an unprecedented threat landscape accelerating in speed, scale, and sophistication.
+        Attackers are rapidly exploiting emerging AI attack surfaces alongside traditional vectors.
+      </p>
+
+      <figure class="slide-figure">
+        <img src="images/slide7.png" alt="AI creates new attack surfaces across prompts, data, plug-ins, models, and agents" class="slide-img" loading="lazy">
+        <figcaption>AI extends the attack surface: prompts, orchestration, plug-ins, models, and agents</figcaption>
+      </figure>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-value">600M+</div>
+          <div class="stat-label">Identity attacks<br>blocked daily</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">3.5×</div>
+          <div class="stat-label">Human-operated ransomware<br>increase YoY</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">84T</div>
+          <div class="stat-label">Security signals analyzed<br>daily by Microsoft</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">600%</div>
+          <div class="stat-label">Surge in AI-powered<br>social engineering</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">7,000/s</div>
+          <div class="stat-label">Password attacks<br>blocked per second</div>
+        </div>
+      </div>
+      <p style="text-align:right;font-size:0.7rem;color:var(--text-muted);margin-top:-16px;">Sources: Microsoft Digital Defense Report 2025 · Microsoft Threat Intelligence (Jan 2026)</p>
+
+      <div class="threat-section threat-section--ai">
+        <div class="threat-section-header">
+          <span class="threat-section-badge">🤖 AI ERA</span>
+          <h3>AI-Specific Attack Techniques</h3>
+          <p class="threat-section-sub">Emerging attack vectors targeting AI systems, agents, and models</p>
+        </div>
+        <div class="flip-grid" id="ai-flip-grid">
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <span class="flip-icon">🧠</span>
+                <strong>Prompt Injection<br>(Direct &amp; Indirect)</strong>
+                <span class="flip-hint">click to flip →</span>
+              </div>
+              <div class="flip-card-back">
+                <strong>🧠 Prompt Injection</strong>
+                <p>Craft malicious inputs to hijack model behavior; indirect injection via documents, emails, or web content processed by AI agents</p>
+                <span class="flip-hint-back">← click to return</span>
+              </div>
+            </div>
+          </div>
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <span class="flip-icon">🧪</span>
+                <strong>Data &amp; RAG Poisoning</strong>
+                <span class="flip-hint">click to flip →</span>
+              </div>
+              <div class="flip-card-back">
+                <strong>🧪 Data &amp; RAG Poisoning</strong>
+                <p>Corrupt training data or retrieval-augmented knowledge bases to bias model outputs, implant backdoors, or degrade accuracy</p>
+                <span class="flip-hint-back">← click to return</span>
+              </div>
+            </div>
+          </div>
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <span class="flip-icon">🤖</span>
+                <strong>AI Agent Hijacking</strong>
+                <span class="flip-hint">click to flip →</span>
+              </div>
+              <div class="flip-card-back">
+                <strong>🤖 AI Agent Hijacking</strong>
+                <p>Exploit autonomous AI agents through tool manipulation, goal override, or chain-of-thought deception to perform unauthorized actions</p>
+                <span class="flip-hint-back">← click to return</span>
+              </div>
+            </div>
+          </div>
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <span class="flip-icon">🔓</span>
+                <strong>Model Theft &amp; Extraction</strong>
+                <span class="flip-hint">click to flip →</span>
+              </div>
+              <div class="flip-card-back">
+                <strong>🔓 Model Theft &amp; Extraction</strong>
+                <p>Reverse-engineer proprietary models through API probing or steal model weights from insecure infrastructure</p>
+                <span class="flip-hint-back">← click to return</span>
+              </div>
+            </div>
+          </div>
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <span class="flip-icon">🎭</span>
+                <strong>Deepfake Social Engineering</strong>
+                <span class="flip-hint">click to flip →</span>
+              </div>
+              <div class="flip-card-back">
+                <strong>🎭 Deepfake Social Engineering</strong>
+                <p>AI-generated voice cloning, video deepfakes, and hyper-realistic phishing at unprecedented scale (Jasper Sleet using FaceSwap for forged IDs)</p>
+                <span class="flip-hint-back">← click to return</span>
+              </div>
+            </div>
+          </div>
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <span class="flip-icon">⚙️</span>
+                <strong>AI-Assisted Malware Dev</strong>
+                <span class="flip-hint">click to flip →</span>
+              </div>
+              <div class="flip-card-back">
+                <strong>⚙️ AI-Assisted Malware Dev</strong>
+                <p>LLMs generate, debug, and reimplement malware; Coral Sleet jailbreaks models to produce payloads bypassing built-in safeguards</p>
+                <span class="flip-hint-back">← click to return</span>
+              </div>
+            </div>
+          </div>
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <span class="flip-icon">📡</span>
+                <strong>AI Services as C2 Channels</strong>
+                <span class="flip-hint">click to flip →</span>
+              </div>
+              <div class="flip-card-back">
+                <strong>📡 AI Services as C2 Channels</strong>
+                <p>SesameOp backdoor uses OpenAI Assistants API for command-and-control, blending malicious traffic with legitimate AI calls</p>
+                <span class="flip-hint-back">← click to return</span>
+              </div>
+            </div>
+          </div>
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <span class="flip-icon">💭</span>
+                <strong>AI Memory Poisoning</strong>
+                <span class="flip-hint">click to flip →</span>
+              </div>
+              <div class="flip-card-back">
+                <strong>💭 AI Memory Poisoning</strong>
+                <p>Hidden prompts bias AI assistant memory, manipulate future responses, and influence enterprise decision-making</p>
+                <span class="flip-hint-back">← click to return</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="threat-section threat-section--trad">
+        <div class="threat-section-header">
+          <span class="threat-section-badge trad">🛡️ PERSISTENT</span>
+          <h3>Traditional Vectors Remain Dominant</h3>
+          <p class="threat-section-sub">Classic attack vectors accelerated by AI tooling and automation</p>
+        </div>
+        <div class="reveal-list">
+          <div class="reveal-card" onclick="this.classList.toggle('open')">
+            <div class="reveal-card-header">
+              <span class="reveal-card-icon">🔓</span>
+              <span class="reveal-card-keyword">Identity Compromise</span>
+              <span class="reveal-card-arrow">▼</span>
+            </div>
+            <div class="reveal-card-body">
+              <p>Attackers launch over 600 million identity attacks per day using password spray, token theft, AiTM relay, and MFA fatigue — making identity compromise the number-one entry point.</p>
+            </div>
+          </div>
+          <div class="reveal-card" onclick="this.classList.toggle('open')">
+            <div class="reveal-card-header">
+              <span class="reveal-card-icon">🎣</span>
+              <span class="reveal-card-keyword">AI-Enhanced Phishing &amp; BEC</span>
+              <span class="reveal-card-arrow">▼</span>
+            </div>
+            <div class="reveal-card-body">
+              <p>Tycoon2FA phishing-as-a-service delivers tens of millions of emails to over 500K organizations per month, AiTM proxies bypass standard MFA, and QR-code phishing has surged 400%.</p>
+            </div>
+          </div>
+          <div class="reveal-card" onclick="this.classList.toggle('open')">
+            <div class="reveal-card-header">
+              <span class="reveal-card-icon">💰</span>
+              <span class="reveal-card-keyword">Human-Operated Ransomware</span>
+              <span class="reveal-card-arrow">▼</span>
+            </div>
+            <div class="reveal-card-body">
+              <p>Human-operated ransomware has increased 3.5× year over year, with attackers dwelling inside networks, exfiltrating data, and deploying double or triple extortion tactics. Median time from initial access to lateral movement has dropped below 60 minutes.</p>
+            </div>
+          </div>
+          <div class="reveal-card" onclick="this.classList.toggle('open')">
+            <div class="reveal-card-header">
+              <span class="reveal-card-icon">☁️</span>
+              <span class="reveal-card-keyword">Cloud &amp; SaaS Misconfiguration</span>
+              <span class="reveal-card-arrow">▼</span>
+            </div>
+            <div class="reveal-card-body">
+              <p>Over-privileged workload identities, exposed AI endpoints, and shadow AI deployments are creating expanding blind spots across cloud and SaaS environments. Service-to-service workloads — <strong>including AI agents with elevated privileges</strong> — represent a critical and growing blind spot, as each autonomous agent becomes a non-human identity with access to sensitive resources that must be governed with the same rigor as human users.</p>
+            </div>
+          </div>
+          <div class="reveal-card" onclick="this.classList.toggle('open')">
+            <div class="reveal-card-header">
+              <span class="reveal-card-icon">🔗</span>
+              <span class="reveal-card-keyword">Supply Chain &amp; SEO Poisoning</span>
+              <span class="reveal-card-arrow">▼</span>
+            </div>
+            <div class="reveal-card-body">
+              <p>Threat actors compromise open-source packages, poison model weights, distribute malicious AI plugins, and lure victims through SEO-poisoned fake tool downloads (Storm-2561).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      </ul>
+
+      <div class="callout danger">
+        <div class="callout-title">⚠️ Critical Insight</div>
+        <p><strong>Cyber Risk = Business Risk.</strong> Each new AI workload — including autonomous agents acting as service-to-service identities — presents potential entry points for attackers if left unsecured. Leading organizations make security essential for every AI project — security is non-negotiable.</p>
+      </div>
+
+      <figure class="slide-figure">
+        <img src="images/slide9.png" alt="AI threat landscape across usage, application, platform and model layers" class="slide-img" loading="lazy">
+        <figcaption>AI threat landscape evolving across usage, application, platform and model layers</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ==============================
+       04 — SECURITY PRIORITIES OVERVIEW
+       ============================== -->
+  <section class="section" id="security-priorities">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-number">Section 04</div>
+        <h2>Security Above All Else
+        </h2>
+      </div>
+      <p class="section-lead">
+        Through ISD's experience with <strong>55+ enterprise customers</strong> on security transformation journeys,
+        one question consistently arises: "We understand the importance of security — but where do we start?"
+      </p>
+
+      <p>
+        The priorities below are ranked by <strong>impact and readiness</strong>, drawing on Microsoft's own
+        experience implementing Zero Trust and AI security. ISD Security Offerings for FY26 are intentionally
+        designed to accelerate progress in each area.
+      </p>
+
+      <div class="pillar-grid">
+
+        <!-- ===== Panel 1: Identity ===== -->
+        <div class="pillar-panel" id="identity" data-panel="identity">
+          <div class="pillar-panel-header">
+            <div class="pillar-number">1</div>
+            <div class="pillar-panel-summary">
+              <h3>🔑 Identity and Access Management</h3>
+              <p>Identity is the new security perimeter — for humans <em>and</em> AI agents. ~75% of cloud breaches stem from identity flaws.</p>
+              <div class="pillar-tags-row">
+                <span class="pillar-tag">Entra ID</span>
+                <span class="pillar-tag">Passwordless MFA</span>
+                <span class="pillar-tag">Conditional Access & PIM</span>
+                <span class="pillar-tag">Workload & Agent Identity</span>
+              </div>
+            </div>
+            <div class="pillar-panel-toggle">
+              <span class="pillar-panel-cta">Explore →</span>
+              <span class="pillar-panel-chevron">▾</span>
+            </div>
+          </div>
+          <div class="pillar-panel-detail">
+            <div class="pillar-panel-detail-inner">
+              <p>Traditional network perimeters have disappeared — users, devices, and AI agents access sensitive data from anywhere via cloud services and AI-driven solutions. Industry data shows that nearly <strong>75% of cloud breaches</strong> stem from identity flaws: excessive privileges, missing MFA, and outdated keys.</p>
+
+              <figure class="slide-figure slide-figure-panel">
+                <img src="images/slide60.png" alt="Every AI Agent needs an identity — discovery, governance, protection" class="slide-img" loading="lazy">
+                <figcaption>Every AI Agent needs an identity: discovery, governance, authentication &amp; authorization</figcaption>
+              </figure>
+
+              <div class="card-grid">
+                <div class="detail-card" data-detail="entra-id">
+                  <div class="detail-card-header">
+                    <span class="card-icon">🆔</span>
+                    <div>
+                      <h4>Entra ID (Azure AD)</h4>
+                      <p>Modernize to cloud-based identity with Entra ID for unified access management</p>
+                    </div>
+                    <span class="detail-card-hint">Click to see details</span>
+                  </div>
+                  <div class="detail-card-body">
+                    <h4>Microsoft Entra ID</h4>
+                    <div class="detail-split">
+                      <div class="detail-split-section">
+                        <div class="detail-split-label ms">🔷 Microsoft Products &amp; Features</div>
+                        <ul>
+                          <li>Cloud-native identity platform replacing on-premises Active Directory</li>
+                          <li>Single sign-on (SSO) for Microsoft 365, Azure, and thousands of SaaS apps</li>
+                          <li>Centralized directory services with cross-tenant collaboration</li>
+                          <li>Built-in access reviews, entitlement management, and identity governance</li>
+                        </ul>
+                      </div>
+                      <div class="detail-split-section">
+                        <div class="detail-split-label isd">🟢 How ISD Can Help</div>
+                        <ul>
+                          <li>Plan and execute migration from legacy AD to cloud-native Entra ID</li>
+                          <li>Design hybrid identity architecture for coexistence during transition</li>
+                          <li>Configure identity governance policies, access reviews, and entitlement workflows</li>
+                          <li>Establish identity as the security foundation for all subsequent AI initiatives</li>
+                        </ul>
+                      </div>
+                    </div>
+                    <a href="https://learn.microsoft.com/en-us/entra/fundamentals/whatis" target="_blank" rel="noopener noreferrer" class="detail-card-link">Learn more about Entra ID ↗</a>
+                  </div>
+                </div>
+                <div class="detail-card" data-detail="passwordless-mfa">
+                  <div class="detail-card-header">
+                    <span class="card-icon">🔐</span>
+                    <div>
+                      <h4>Passwordless MFA</h4>
+                      <p>Phishing-resistant MFA for all users — proven to reduce identity compromise by 99%+</p>
+                    </div>
+                    <span class="detail-card-hint">Click to see details</span>
+                  </div>
+                  <div class="detail-card-body">
+                    <h4>Phishing-Resistant Passwordless Authentication</h4>
+                    <div class="detail-split">
+                      <div class="detail-split-section">
+                        <div class="detail-split-label ms">🔷 Microsoft Products &amp; Features</div>
+                        <ul>
+                          <li>FIDO2 security keys, Windows Hello for Business, and Authenticator passkeys</li>
+                          <li>Phishing-resistant MFA that eliminates password-based attacks entirely</li>
+                          <li>Conditional Access policies requiring phishing-resistant methods</li>
+                          <li>Reduces identity compromise risk by over 99%</li>
+                        </ul>
+                      </div>
+                      <div class="detail-split-section">
+                        <div class="detail-split-label isd">🟢 How ISD Can Help</div>
+                        <ul>
+                          <li>Plan phased passwordless rollout across the organization</li>
+                          <li>Configure Conditional Access policies that enforce phishing-resistant methods</li>
+                          <li>Migrate users from legacy password + SMS/OTP to modern authentication</li>
+                          <li>Measure and report on identity risk reduction throughout the engagement</li>
+                        </ul>
+                      </div>
+                    </div>
+                    <a href="https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-passwordless" target="_blank" rel="noopener noreferrer" class="detail-card-link">Learn more about Passwordless MFA ↗</a>
+                  </div>
+                </div>
+                <div class="detail-card" data-detail="conditional-access">
+                  <div class="detail-card-header">
+                    <span class="card-icon">📋</span>
+                    <div>
+                      <h4>Conditional Access &amp; PIM</h4>
+                      <p>Policies and PIM for least-privilege access with robust secrets management</p>
+                    </div>
+                    <span class="detail-card-hint">Click to see details</span>
+                  </div>
+                  <div class="detail-card-body">
+                    <h4>Conditional Access &amp; Privileged Identity Management</h4>
+                    <div class="detail-split">
+                      <div class="detail-split-section">
+                        <div class="detail-split-label ms">🔷 Microsoft Products &amp; Features</div>
+                        <ul>
+                          <li>Conditional Access: real-time access decisions based on user risk, device compliance, location, and app sensitivity</li>
+                          <li>Privileged Identity Management (PIM): just-in-time, time-bound activation of elevated roles</li>
+                          <li>Managed Identities and Azure Key Vault for credential-free secret management</li>
+                        </ul>
+                      </div>
+                      <div class="detail-split-section">
+                        <div class="detail-split-label isd">🟢 How ISD Can Help</div>
+                        <ul>
+                          <li>Design and implement Conditional Access policies tailored to your risk profile</li>
+                          <li>Eliminate standing admin privileges with PIM rollout and role governance</li>
+                          <li>Remove hard-coded credentials from applications and AI workloads via Managed Identities</li>
+                          <li>Integrate Azure Key Vault for centralized secrets management</li>
+                        </ul>
+                      </div>
+                    </div>
+                    <a href="https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview" target="_blank" rel="noopener noreferrer" class="detail-card-link">Learn more about Conditional Access ↗</a>
+                  </div>
+                </div>
+                <div class="detail-card" data-detail="workload-identity">
+                  <div class="detail-card-header">
+                    <span class="card-icon">🤖</span>
+                    <div>
+                      <h4>Workload &amp; AI Agent Identity</h4>
+                      <p>AI agents are digital employees — they need identity governance, least-privilege access, and credential-free authentication</p>
+                    </div>
+                    <span class="detail-card-hint">Click to see details</span>
+                  </div>
+                  <div class="detail-card-body">
+                    <h4>Entra Workload ID &amp; AI Agent Identity</h4>
+                    <div class="detail-split">
+                      <div class="detail-split-section">
+                        <div class="detail-split-label ms">🔷 Microsoft Products &amp; Features</div>
+                        <ul>
+                          <li>Entra Workload ID: identity lifecycle management for non-human entities</li>
+                          <li>Managed Identities for credential-free authentication of AI agents and services</li>
+                          <li>Workload Identity Federation for cross-cloud trust without secrets</li>
+                          <li>Conditional Access policies scoped to workload identities</li>
+                        </ul>
+                      </div>
+                      <div class="detail-split-section">
+                        <div class="detail-split-label isd">🟢 How ISD Can Help</div>
+                        <ul>
+                          <li>Map all service principals, managed identities, and AI agent credentials in your tenant</li>
+                          <li>Eliminate hard-coded secrets and migrate to Managed Identities</li>
+                          <li>Implement least-privilege access for AI agents interacting with Azure OpenAI, data stores, and external APIs</li>
+                          <li>Establish governance policies for the full AI agent identity lifecycle</li>
+                        </ul>
+                      </div>
+                    </div>
+                    <a href="https://learn.microsoft.com/en-us/entra/workload-id/workload-identities-overview" target="_blank" rel="noopener noreferrer" class="detail-card-link">Learn more about Workload ID ↗</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="callout success">
+                <div class="callout-title">📊 Impact</div>
+                <p>These measures are proven to reduce the risks of identity compromise by <strong>over 99%</strong>, helping protect sensitive information and maintain trust.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== Panel 2: Cloud Security ===== -->
+        <div class="pillar-panel" id="cloud-security" data-panel="cloud-security">
+          <div class="pillar-panel-header">
+            <div class="pillar-number">2</div>
+            <div class="pillar-panel-summary">
+              <h3>☁️ Cloud & Infrastructure Security</h3>
+              <p>Secure the full AI platform stack — cloud posture, endpoints, network, and resilience against ransomware.</p>
+              <div class="pillar-tags-row">
+                <span class="pillar-tag">Defender for Cloud</span>
+                <span class="pillar-tag">Intune & Endpoint</span>
+                <span class="pillar-tag">Global Secure Access</span>
+                <span class="pillar-tag">Secure Score & CSPM</span>
+                <span class="pillar-tag">Ransomware Resilience</span>
+              </div>
+            </div>
+            <div class="pillar-panel-toggle">
+              <span class="pillar-panel-cta">Explore →</span>
+              <span class="pillar-panel-chevron">▾</span>
+            </div>
+          </div>
+          <div class="pillar-panel-detail">
+            <div class="pillar-panel-detail-inner">
+              <p>Azure is Microsoft's platform for ML models, AI-powered apps, and agents. We observe a common trend: organizations launching AI initiatives rapidly spin up new resources without a strong cloud security posture, creating two critical risk categories.</p>
+
+              <figure class="slide-figure slide-figure-panel">
+                <img src="images/slide18.png" alt="Implement Zero Trust strategy for secure AI adoption" class="slide-img" loading="lazy">
+                <figcaption>Zero Trust strategy for secure AI adoption: verify explicitly, least privilege, assume breach</figcaption>
+              </figure>
+
+              <div class="card-grid">
+                <div class="detail-card" data-detail="cloud-traditional">
+                  <div class="detail-card-header">
+                    <span class="card-icon">⚙️</span>
+                    <div>
+                      <h4>Traditional Cloud Risk</h4>
+                      <p>Misconfigurations, unmanaged identities &amp; tenants, and inconsistent policy enforcement across multi-cloud environments</p>
+                    </div>
+                    <span class="detail-card-hint">Click to see details</span>
+                  </div>
+                  <div class="detail-card-body">
+                    <h4>Traditional Cloud Security Risks</h4>
+                    <div class="detail-split">
+                      <div class="detail-split-section">
+                        <div class="detail-split-label ms">🔷 Microsoft Products &amp; Features</div>
+                        <ul>
+                          <li>Microsoft Defender for Cloud: unified cloud security posture management and threat protection</li>
+                          <li>Azure Security Benchmark and CIS Controls for standardized hardening</li>
+                          <li>Continuous compliance monitoring across all subscriptions</li>
+                          <li>Multi-cloud support (Azure, AWS, GCP) from a single dashboard</li>
+                        </ul>
+                      </div>
+                      <div class="detail-split-section">
+                        <div class="detail-split-label isd">🟢 How ISD Can Help</div>
+                        <ul>
+                          <li>Assess current posture against Azure Security Benchmark and CIS Controls</li>
+                          <li>Remediate misconfigurations: public storage, overly permissive RBAC, unmanaged tenants</li>
+                          <li>Deploy Defender for Cloud with continuous compliance dashboards</li>
+                          <li>Establish multi-subscription governance with Azure Policy and management groups</li>
+                        </ul>
+                      </div>
+                    </div>
+                    <a href="https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction" target="_blank" rel="noopener noreferrer" class="detail-card-link">Learn more about Defender for Cloud ↗</a>
+                  </div>
+                </div>
+                <div class="detail-card" data-detail="cloud-ai-risk">
+                  <div class="detail-card-header">
+                    <span class="card-icon">🤖</span>
+                    <div>
+                      <h4>AI-Specific Risks</h4>
+                      <p>Model tampering, data contamination, and abuse of AI resources. Insecure infrastructure turns advanced AI into a new attack vector</p>
+                    </div>
+                    <span class="detail-card-hint">Click to see details</span>
+                  </div>
+                  <div class="detail-card-body">
+                    <h4>AI-Specific Cloud Risks</h4>
+                    <div class="detail-split">
+                      <div class="detail-split-section">
+                        <div class="detail-split-label ms">🔷 Microsoft Products &amp; Features</div>
+                        <ul>
+                          <li>Azure AI Content Safety: filters for prompt injection, harmful content, and jailbreak attempts</li>
+                          <li>Azure OpenAI network isolation via Private Link and VNet integration</li>
+                          <li>Azure AI Foundry security controls for model deployment guardrails</li>
+                          <li>Defender for Cloud AI workload protection and threat detection</li>
+                        </ul>
+                      </div>
+                      <div class="detail-split-section">
+                        <div class="detail-split-label isd">🟢 How ISD Can Help</div>
+                        <ul>
+                          <li>Deploy Azure AI Content Safety filters and configure custom content policies</li>
+                          <li>Implement network isolation for Azure OpenAI and AI Foundry endpoints</li>
+                          <li>Establish AI-specific guardrails that enable innovation without new attack surfaces</li>
+                          <li>Conduct AI workload threat modeling and hardening assessments</li>
+                        </ul>
+                      </div>
+                    </div>
+                    <a href="https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/content-filter" target="_blank" rel="noopener noreferrer" class="detail-card-link">Learn more about Azure AI Content Safety ↗</a>
+                  </div>
+                </div>
+                <div class="detail-card" data-detail="endpoint-security">
+                  <div class="detail-card-header">
+                    <span class="card-icon">💻</span>
+                    <div>
+                      <h4>Endpoint Security &amp; Device Trust</h4>
+                      <p>Zero Trust requires verified device compliance — Intune + Defender for Endpoint protect every access point</p>
+                    </div>
+                    <span class="detail-card-hint">Click to see details</span>
+                  </div>
+                  <div class="detail-card-body">
+                    <h4>Microsoft Intune &amp; Defender for Endpoint</h4>
+                    <div class="detail-split">
+                      <div class="detail-split-section">
+                        <div class="detail-split-label ms">🔷 Microsoft Products &amp; Features</div>
+                        <ul>
+                          <li>Microsoft Intune: device compliance policies — encryption, OS patch level, jailbreak detection</li>
+                          <li>Defender for Endpoint: EDR with AI-powered threat detection and automated remediation</li>
+                          <li>Conditional Access integration gating resource access on device health</li>
+                        </ul>
+                      </div>
+                      <div class="detail-split-section">
+                        <div class="detail-split-label isd">🟢 How ISD Can Help</div>
+                        <ul>
+                          <li>Deploy Conditional Access policies that require device compliance for all access</li>
+                          <li>Harden developer workstations used for AI model training and deployment</li>
+                          <li>Integrate endpoint telemetry into Sentinel for correlated threat detection</li>
+                          <li>Design zero-trust device strategy ensuring only healthy devices reach AI services</li>
+                        </ul>
+                      </div>
+                    </div>
+                    <a href="https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint" target="_blank" rel="noopener noreferrer" class="detail-card-link">Learn more about Defender for Endpoint ↗</a>
+                  </div>
+                </div>
+                <div class="detail-card" data-detail="network-ztna">
+                  <div class="detail-card-header">
+                    <span class="card-icon">🌐</span>
+                    <div>
+                      <h4>Network Security &amp; ZTNA</h4>
+                      <p>Global Secure Access replaces legacy VPN — identity-aware, per-app network access for AI workloads</p>
+                    </div>
+                    <span class="detail-card-hint">Click to see details</span>
+                  </div>
+                  <div class="detail-card-body">
+                    <h4>Global Secure Access (Entra Private / Internet Access)</h4>
+                    <div class="detail-split">
+                      <div class="detail-split-section">
+                        <div class="detail-split-label ms">🔷 Microsoft Products &amp; Features</div>
+                        <ul>
+                          <li>Entra Private Access: identity-aware, per-application ZTNA replacing legacy VPN</li>
+                          <li>Entra Internet Access: cloud-delivered Secure Web Gateway filtering outbound traffic</li>
+                          <li>Private Link for Azure OpenAI and AI Foundry — eliminates public endpoint exposure</li>
+                        </ul>
+                      </div>
+                      <div class="detail-split-section">
+                        <div class="detail-split-label isd">🟢 How ISD Can Help</div>
+                        <ul>
+                          <li>Design network segmentation for AI environments and GPU clusters</li>
+                          <li>Isolate model-serving infrastructure with proper network boundaries</li>
+                          <li>Configure Private Link for Azure OpenAI and AI Foundry endpoints</li>
+                          <li>Migrate from legacy VPN to identity-aware ZTNA for all AI workload access</li>
+                        </ul>
+                      </div>
+                    </div>
+                    <a href="https://learn.microsoft.com/en-us/entra/global-secure-access/overview-what-is-global-secure-access" target="_blank" rel="noopener noreferrer" class="detail-card-link">Learn more about Global Secure Access ↗</a>
+                  </div>
+                </div>
+                <div class="detail-card" data-detail="cspm-secure-score">
+                  <div class="detail-card-header">
+                    <span class="card-icon">📊</span>
+                    <div>
+                      <h4>Security Posture Management</h4>
+                      <p>Continuous assessment via Secure Score &amp; Defender CSPM — measure, prioritize, and improve posture</p>
+                    </div>
+                    <span class="detail-card-hint">Click to see details</span>
+                  </div>
+                  <div class="detail-card-body">
+                    <h4>Microsoft Secure Score &amp; Defender CSPM</h4>
+                    <div class="detail-split">
+                      <div class="detail-split-section">
+                        <div class="detail-split-label ms">🔷 Microsoft Products &amp; Features</div>
+                        <ul>
+                          <li>Secure Score: quantified posture across identity, device, data, app, and infrastructure</li>
+                          <li>Defender CSPM: attack path analysis, cloud security graph, and AI workload baselines</li>
+                          <li>Actionable improvement recommendations with prioritized remediation steps</li>
+                        </ul>
+                      </div>
+                      <div class="detail-split-section">
+                        <div class="detail-split-label isd">🟢 How ISD Can Help</div>
+                        <ul>
+                          <li>Establish a measurable security baseline using posture scores at engagement start</li>
+                          <li>Identify and execute the highest-impact quick wins first</li>
+                          <li>Set up automated compliance dashboards for ongoing governance</li>
+                          <li>Track improvement metrics throughout the engagement lifecycle</li>
+                        </ul>
+                      </div>
+                    </div>
+                    <a href="https://learn.microsoft.com/en-us/defender-cloud/concept-cloud-security-posture-management" target="_blank" rel="noopener noreferrer" class="detail-card-link">Learn more about Defender CSPM ↗</a>
+                  </div>
+                </div>
+                <div class="detail-card" data-detail="ransomware-resilience">
+                  <div class="detail-card-header">
+                    <span class="card-icon">🔒</span>
+                    <div>
+                      <h4>Ransomware Resilience</h4>
+                      <p>AI-accelerated ransomware demands immutable backups, rapid recovery, and tested business continuity plans</p>
+                    </div>
+                    <span class="detail-card-hint">Click to see details</span>
+                  </div>
+                  <div class="detail-card-body">
+                    <h4>Ransomware Resilience &amp; Business Continuity</h4>
+                    <div class="detail-split">
+                      <div class="detail-split-section">
+                        <div class="detail-split-label ms">🔷 Microsoft Products &amp; Features</div>
+                        <ul>
+                          <li>Azure Backup with immutable vaults preventing ransomware from deleting backups</li>
+                          <li>Soft-delete and versioning on critical storage accounts</li>
+                          <li>Azure Site Recovery for disaster recovery orchestration and failover</li>
+                        </ul>
+                      </div>
+                      <div class="detail-split-section">
+                        <div class="detail-split-label isd">🟢 How ISD Can Help</div>
+                        <ul>
+                          <li>Implement immutable backup vaults and AI model checkpoint protection</li>
+                          <li>Configure training data immutability and versioned storage policies</li>
+                          <li>Build ransomware-specific incident response playbooks</li>
+                          <li>Design and test recovery procedures that minimize blast radius for AI workloads</li>
+                        </ul>
+                      </div>
+                    </div>
+                    <a href="https://learn.microsoft.com/en-us/azure/security/fundamentals/backup-plan-to-protect-against-ransomware" target="_blank" rel="noopener noreferrer" class="detail-card-link">Learn more about Ransomware Protection ↗</a>
+                  </div>
+                </div>
+              </div>
+
+              <p>ISD's Azure Cloud Security and AI Security Services establish a secure foundation for AI innovation — including threat models, Azure security benchmarks, Microsoft Defender for Cloud, Azure OpenAI content filters, and Azure AI Security Foundry controls.</p>
+
+              <div class="callout">
+                <div class="callout-title">🔧 SecDevOps Best Practice</div>
+                <p>Implement gated release pipelines with integrated security scans. Before moving AI models into production, confirm hybrid/multi-cloud environments are protected with Defender and Sentinel.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== Panel 3: Data Security ===== -->
+        <div class="pillar-panel" id="data-security" data-panel="data-security">
+          <div class="pillar-panel-header">
+            <div class="pillar-number">3</div>
+            <div class="pillar-panel-summary">
+              <h3>🗄️ Data Security and Privacy</h3>
+              <p>AI amplifies data exposure risks — 80% of orgs cite data loss as top concern. Copilot readiness is critical.</p>
+              <div class="pillar-tags-row">
+                <span class="pillar-tag">Purview DLP & Classification</span>
+                <span class="pillar-tag">Insider Risk Management</span>
+                <span class="pillar-tag">Copilot Readiness</span>
+                <span class="pillar-tag">Regulatory Compliance</span>
+              </div>
+            </div>
+            <div class="pillar-panel-toggle">
+              <span class="pillar-panel-cta">Explore →</span>
+              <span class="pillar-panel-chevron">▾</span>
+            </div>
+          </div>
+          <div class="pillar-panel-detail">
+            <div class="pillar-panel-detail-inner">
+              <p>Frontier Firms rely on large volumes of data for AI insights, but this raises risks of data leaks, privacy violations, and exposure. AI systems connecting to multiple data sources and processing confidential information create new exposure paths.</p>
+
+              <figure class="slide-figure slide-figure-panel">
+                <img src="images/slide63.png" alt="Protect sensitive data in AI agents with Microsoft Purview" class="slide-img" loading="lazy">
+                <figcaption>Protect sensitive data in AI agents — prevent leakage via automated workflows and agent actions</figcaption>
+              </figure>
+
+              <div class="card-grid">
+                <div class="detail-card" data-detail="purview-dlp">
+                  <div class="detail-card-header">
+                    <span class="card-icon">🔍</span>
+                    <div>
+                      <h4>Discovery, Classification &amp; DLP</h4>
+                      <p>80% of orgs cite data loss as top AI concern — Purview discovers, classifies, and protects sensitive data</p>
+                    </div>
+                    <span class="detail-card-hint">Click to see details</span>
+                  </div>
+                  <div class="detail-card-body">
+                    <h4>Microsoft Purview: Data Discovery, Classification &amp; DLP</h4>
+                    <div class="detail-split">
+                      <div class="detail-split-section">
+                        <div class="detail-split-label ms">🔷 Microsoft Products &amp; Features</div>
+                        <ul>
+                          <li>Purview auto-discovery and classification across M365, Azure, multi-cloud, and on-premises</li>
+                          <li>Sensitivity labels and Information Protection controls that follow data everywhere</li>
+                          <li>Data Loss Prevention (DLP) policies covering AI prompts and Copilot interactions</li>
+                          <li>Data Map for full visibility into where sensitive data resides</li>
+                        </ul>
+                      </div>
+                      <div class="detail-split-section">
+                        <div class="detail-split-label isd">🟢 How ISD Can Help</div>
+                        <ul>
+                          <li>Deploy sensitivity labels and auto-labeling policies across the organization</li>
+                          <li>Configure DLP rules specifically for AI prompts, Copilot, and generative AI outputs</li>
+                          <li>Establish data classification taxonomy aligned with business and regulatory requirements</li>
+                          <li>Prevent accidental exposure of sensitive data through AI-generated content</li>
+                        </ul>
+                      </div>
+                    </div>
+                    <a href="https://learn.microsoft.com/en-us/purview/purview" target="_blank" rel="noopener noreferrer" class="detail-card-link">Learn more about Microsoft Purview ↗</a>
+                  </div>
+                </div>
+                <div class="detail-card" data-detail="insider-risk">
+                  <div class="detail-card-header">
+                    <span class="card-icon">👤</span>
+                    <div>
+                      <h4>Insider Risk Management</h4>
+                      <p>Over 50% of breaches stem from insider risks — detect and mitigate risky behavior before data leaves</p>
+                    </div>
+                    <span class="detail-card-hint">Click to see details</span>
+                  </div>
+                  <div class="detail-card-body">
+                    <h4>Insider Risk Management</h4>
+                    <div class="detail-split">
+                      <div class="detail-split-section">
+                        <div class="detail-split-label ms">🔷 Microsoft Products &amp; Features</div>
+                        <ul>
+                          <li>Purview Insider Risk Management: ML-based detection of anomalous data access and risky AI usage</li>
+                          <li>Signal correlation across email, Teams, SharePoint, and endpoint activity</li>
+                          <li>Communication Compliance policies for monitoring high-risk conversations</li>
+                        </ul>
+                      </div>
+                      <div class="detail-split-section">
+                        <div class="detail-split-label isd">🟢 How ISD Can Help</div>
+                        <ul>
+                          <li>Configure insider risk policies tuned to your organization's data handling patterns</li>
+                          <li>Set up anomalous download and data exfiltration detection rules</li>
+                          <li>Integrate AI usage monitoring to flag risky behaviors with generative AI tools</li>
+                          <li>Establish investigation workflows and escalation processes for high-risk indicators</li>
+                        </ul>
+                      </div>
+                    </div>
+                    <a href="https://learn.microsoft.com/en-us/purview/insider-risk-management" target="_blank" rel="noopener noreferrer" class="detail-card-link">Learn more about Insider Risk Management ↗</a>
+                  </div>
+                </div>
+                <div class="detail-card" data-detail="compliance-reg">
+                  <div class="detail-card-header">
+                    <span class="card-icon">🏛️</span>
+                    <div>
+                      <h4>Regulatory Compliance</h4>
+                      <p>Track alignment with 800+ regulations including GDPR, HIPAA, and emerging AI governance standards</p>
+                    </div>
+                    <span class="detail-card-hint">Click to see details</span>
+                  </div>
+                  <div class="detail-card-body">
+                    <h4>Regulatory Compliance &amp; Audit</h4>
+                    <div class="detail-split">
+                      <div class="detail-split-section">
+                        <div class="detail-split-label ms">🔷 Microsoft Products &amp; Features</div>
+                        <ul>
+                          <li>Purview Compliance Manager: 800+ regulation templates (GDPR, HIPAA, SOC 2, ISO 27001, EU AI Act)</li>
+                          <li>Automated evidence collection and compliance scoring</li>
+                          <li>Azure Audit logs and Purview eDiscovery for forensic readiness</li>
+                        </ul>
+                      </div>
+                      <div class="detail-split-section">
+                        <div class="detail-split-label isd">🟢 How ISD Can Help</div>
+                        <ul>
+                          <li>Configure compliance assessments mapped to your regulatory requirements</li>
+                          <li>Implement automated evidence collection for continuous audit readiness</li>
+                          <li>Build compliance monitoring dashboards for regulators and executive reporting</li>
+                          <li>Ensure AI-specific compliance with emerging standards like the EU AI Act and NIST AI RMF</li>
+                        </ul>
+                      </div>
+                    </div>
+                    <a href="https://learn.microsoft.com/en-us/purview/compliance-manager" target="_blank" rel="noopener noreferrer" class="detail-card-link">Learn more about Compliance Manager ↗</a>
+                  </div>
+                </div>
+                <div class="detail-card" data-detail="copilot-oversharing">
+                  <div class="detail-card-header">
+                    <span class="card-icon">🛡️</span>
+                    <div>
+                      <h4>Copilot Readiness &amp; Data Oversharing</h4>
+                      <p>M365 Copilot amplifies existing permission gaps — overshared data becomes instantly discoverable by AI</p>
+                    </div>
+                    <span class="detail-card-hint">Click to see details</span>
+                  </div>
+                  <div class="detail-card-body">
+                    <h4>M365 Copilot Data Oversharing Prevention</h4>
+                    <div class="detail-split">
+                      <div class="detail-split-section">
+                        <div class="detail-split-label ms">🔷 Microsoft Products &amp; Features</div>
+                        <ul>
+                          <li>SharePoint Advanced Management: oversharing reports and site-level access controls</li>
+                          <li>Restricted SharePoint Search to limit Copilot's content discovery scope</li>
+                          <li>Purview sensitivity labels with auto-labeling for AI-accessed content</li>
+                          <li>DLP rules scoped specifically to Copilot interactions</li>
+                        </ul>
+                      </div>
+                      <div class="detail-split-section">
+                        <div class="detail-split-label isd">🟢 How ISD Can Help</div>
+                        <ul>
+                          <li>Conduct Copilot Readiness assessment to identify overshared sites and content</li>
+                          <li>Run permission analytics and access reviews across SharePoint, OneDrive, and Teams</li>
+                          <li>Deploy auto-labeling policies and Restricted SharePoint Search before Copilot rollout</li>
+                          <li>Ensure Copilot only surfaces information users are genuinely authorized to see</li>
+                        </ul>
+                      </div>
+                    </div>
+                    <a href="https://learn.microsoft.com/en-us/sharepoint/advanced-management" target="_blank" rel="noopener noreferrer" class="detail-card-link">Learn more about SharePoint Advanced Management ↗</a>
+                  </div>
+                </div>
+              </div>
+
+              <p>ISD's Data Security and Compliance for M365 offering addresses these challenges with Microsoft Purview for data discovery, classification, Information Protection labels, DLP policies, and Insider Risk Management. Controls extend to cover AI systems and agents.</p>
+
+              <div class="callout">
+                <div class="callout-title">🏛️ Compliance</div>
+                <p>Tools such as Azure Audit and Microsoft Purview enable alignment with global standards and tracking compliance with 800+ regulations including GDPR and HIPAA.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== Panel 4: AI Security ===== -->
+        <div class="pillar-panel" id="ai-security" data-panel="ai-security">
+          <div class="pillar-panel-header">
+            <div class="pillar-number">4</div>
+            <div class="pillar-panel-summary">
+              <h3>🤖 AI Security and Governance</h3>
+              <p>Proactive controls for AI-specific risks — from threat modeling to agentic AI governance and supply chain integrity.</p>
+              <div class="pillar-tags-row">
+                <span class="pillar-tag">Threat Modeling & Red Teaming</span>
+                <span class="pillar-tag">Governance Frameworks</span>
+                <span class="pillar-tag">Agentic AI & Copilot Studio</span>
+                <span class="pillar-tag">AI Supply Chain Security</span>
+              </div>
+            </div>
+            <div class="pillar-panel-toggle">
+              <span class="pillar-panel-cta">Explore →</span>
+              <span class="pillar-panel-chevron">▾</span>
+            </div>
+          </div>
+          <div class="pillar-panel-detail">
+            <div class="pillar-panel-detail-inner">
+              <p>As organizations scale AI, unique risks — prompt injection, model theft, and adversarial attacks — require proactive measures rather than reactive fixes. AI Security Posture Management (AI-SPM) continuously monitors and enforces security policies. Emerging regulations including the <strong>EU AI Act</strong>, <strong>NIST AI Risk Management Framework (AI RMF)</strong>, and <strong>ISO/IEC 42001</strong> are raising the bar for AI governance, making early compliance planning essential.</p>
+
+              <figure class="slide-figure slide-figure-panel">
+                <img src="images/slide57.png" alt="Protect AI against prompt injection attacks" class="slide-img" loading="lazy">
+                <figcaption>Protect AI against emerging threats like prompt injection with Azure AI Content Safety</figcaption>
+              </figure>
+
+              <div class="card-grid">
+                <div class="detail-card" data-detail="threat-modeling">
+                  <div class="detail-card-header">
+                    <span class="card-icon">🎯</span>
+                    <div>
+                      <h4>Threat Modeling</h4>
+                      <p>Conduct vulnerability assessments early using Microsoft's proven methodologies</p>
+                    </div>
+                    <span class="detail-card-hint">Click to see details</span>
+                  </div>
+                  <div class="detail-card-body">
+                    <h4>AI Threat Modeling</h4>
+                    <div class="detail-split">
+                      <div class="detail-split-section">
+                        <div class="detail-split-label ms">🔷 Microsoft Products &amp; Features</div>
+                        <ul>
+                          <li>Microsoft STRIDE methodology extended for AI systems</li>
+                          <li>Adversarial ML Threat Matrix (developed with MITRE) for AI-specific attack surfaces</li>
+                          <li>Microsoft Threat Modeling Tool for structured analysis</li>
+                        </ul>
+                      </div>
+                      <div class="detail-split-section">
+                        <div class="detail-split-label isd">🟢 How ISD Can Help</div>
+                        <ul>
+                          <li>Perform structured threat modeling for AI data pipelines, model endpoints, and inference APIs</li>
+                          <li>Identify attack surfaces unique to your AI architecture and training infrastructure</li>
+                          <li>Produce prioritized mitigations before code reaches production</li>
+                          <li>Ensure security is baked in from the design phase, not bolted on after deployment</li>
+                        </ul>
+                      </div>
+                    </div>
+                    <a href="https://learn.microsoft.com/en-us/security/engineering/threat-modeling-aiml" target="_blank" rel="noopener noreferrer" class="detail-card-link">Learn more about AI Threat Modeling ↗</a>
+                  </div>
+                </div>
+                <div class="detail-card" data-detail="ai-red-teaming">
+                  <div class="detail-card-header">
+                    <span class="card-icon">🔴</span>
+                    <div>
+                      <h4>AI Red Teaming</h4>
+                      <p>Critical for securing generative AI — insights from Microsoft's "Lessons from Red Teaming 100 GenAI Products"</p>
+                    </div>
+                    <span class="detail-card-hint">Click to see details</span>
+                  </div>
+                  <div class="detail-card-body">
+                    <h4>AI Red Teaming</h4>
+                    <div class="detail-split">
+                      <div class="detail-split-section">
+                        <div class="detail-split-label ms">🔷 Microsoft Products &amp; Features</div>
+                        <ul>
+                          <li>Microsoft AI Red Team: one of the industry's first dedicated AI red teams</li>
+                          <li>Tested 100+ generative AI products with adversarial probing methodologies</li>
+                          <li>Azure AI Content Safety for automated detection of jailbreaks and harmful outputs</li>
+                        </ul>
+                      </div>
+                      <div class="detail-split-section">
+                        <div class="detail-split-label isd">🟢 How ISD Can Help</div>
+                        <ul>
+                          <li>Apply Microsoft's AI red team methodologies to your specific AI deployments</li>
+                          <li>Test for prompt injection, jailbreak exploits, and data exfiltration via crafted queries</li>
+                          <li>Document findings with severity ratings and actionable remediation playbooks</li>
+                          <li>Provide ongoing red team exercises as AI systems evolve</li>
+                        </ul>
+                      </div>
+                    </div>
+                    <a href="https://learn.microsoft.com/en-us/security/ai-red-team/" target="_blank" rel="noopener noreferrer" class="detail-card-link">Learn more about AI Red Teaming ↗</a>
+                  </div>
+                </div>
+                <div class="detail-card" data-detail="gov-frameworks">
+                  <div class="detail-card-header">
+                    <span class="card-icon">📜</span>
+                    <div>
+                      <h4>Governance Frameworks</h4>
+                      <p>Aligned with global regulations and Responsible AI principles for compliance and trust</p>
+                    </div>
+                    <span class="detail-card-hint">Click to see details</span>
+                  </div>
+                  <div class="detail-card-body">
+                    <h4>AI Governance Frameworks</h4>
+                    <div class="detail-split">
+                      <div class="detail-split-section">
+                        <div class="detail-split-label ms">🔷 Microsoft Products &amp; Features</div>
+                        <ul>
+                          <li>Microsoft Responsible AI principles and tooling ecosystem</li>
+                          <li>Alignment with EU AI Act, NIST AI RMF, and ISO/IEC 42001 standards</li>
+                          <li>Azure AI Foundry for managed model deployment with built-in governance</li>
+                        </ul>
+                      </div>
+                      <div class="detail-split-section">
+                        <div class="detail-split-label isd">🟢 How ISD Can Help</div>
+                        <ul>
+                          <li>Build governance frameworks with clear accountability structures and risk classification</li>
+                          <li>Implement mandatory AI impact assessments and continuous monitoring</li>
+                          <li>Establish AI model registries, approval workflows, and audit trails</li>
+                          <li>Deliver a governance posture that satisfies regulators and scales with your AI portfolio</li>
+                        </ul>
+                      </div>
+                    </div>
+                    <a href="https://learn.microsoft.com/en-us/azure/ai-services/responsible-use-of-ai-overview" target="_blank" rel="noopener noreferrer" class="detail-card-link">Learn more about Responsible AI ↗</a>
+                  </div>
+                </div>
+                <div class="detail-card" data-detail="secure-dev">
+                  <div class="detail-card-header">
+                    <span class="card-icon">🔄</span>
+                    <div>
+                      <h4>Secure Dev Workflows</h4>
+                      <p>Gated release pipelines with integrated security scanning throughout the AI lifecycle</p>
+                    </div>
+                    <span class="detail-card-hint">Click to see details</span>
+                  </div>
+                  <div class="detail-card-body">
+                    <h4>Secure AI Development Workflows</h4>
+                    <div class="detail-split">
+                      <div class="detail-split-section">
+                        <div class="detail-split-label ms">🔷 Microsoft Products &amp; Features</div>
+                        <ul>
+                          <li>GitHub Advanced Security: dependency scanning, secret detection, code scanning</li>
+                          <li>Azure DevOps gated release pipelines with security checkpoints</li>
+                          <li>Microsoft SDL (Security Development Lifecycle) for AI applications</li>
+                        </ul>
+                      </div>
+                      <div class="detail-split-section">
+                        <div class="detail-split-label isd">🟢 How ISD Can Help</div>
+                        <ul>
+                          <li>Implement automated security scanning in CI/CD pipelines for AI workloads</li>
+                          <li>Add model validation checks, container image hardening, and pre-deployment red team gates</li>
+                          <li>Establish security quality gates that prevent vulnerable AI models from reaching production</li>
+                          <li>Maintain development velocity while upholding security standards</li>
+                        </ul>
+                      </div>
+                    </div>
+                    <a href="https://learn.microsoft.com/en-us/security/sdl/" target="_blank" rel="noopener noreferrer" class="detail-card-link">Learn more about Microsoft SDL ↗</a>
+                  </div>
+                </div>
+                <div class="detail-card" data-detail="agentic-ai-gov">
+                  <div class="detail-card-header">
+                    <span class="card-icon">🧰</span>
+                    <div>
+                      <h4>Agentic AI Governance</h4>
+                      <p>Autonomous AI agents need permission boundaries, action controls, and human-in-the-loop guardrails</p>
+                    </div>
+                    <span class="detail-card-hint">Click to see details</span>
+                  </div>
+                  <div class="detail-card-body">
+                    <h4>Copilot Studio &amp; Custom Agent Security</h4>
+                    <div class="detail-split">
+                      <div class="detail-split-section">
+                        <div class="detail-split-label ms">🔷 Microsoft Products &amp; Features</div>
+                        <ul>
+                          <li>Copilot Studio: low-code agent builder with built-in DLP connector policies</li>
+                          <li>Power Platform governance: environment isolation and data boundary controls</li>
+                          <li>Custom agent frameworks: AutoGen, Semantic Kernel with extensible security hooks</li>
+                          <li>Audit logging for all agent actions and decision trails</li>
+                        </ul>
+                      </div>
+                      <div class="detail-split-section">
+                        <div class="detail-split-label isd">🟢 How ISD Can Help</div>
+                        <ul>
+                          <li>Establish agent permission boundaries and action approval workflows</li>
+                          <li>Design human-in-the-loop checkpoints for high-risk agent decisions</li>
+                          <li>Define which data sources agents can access and what actions they can perform</li>
+                          <li>Build monitoring and audit frameworks for the full agent lifecycle</li>
+                        </ul>
+                      </div>
+                    </div>
+                    <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/security-overview" target="_blank" rel="noopener noreferrer" class="detail-card-link">Learn more about Copilot Studio Security ↗</a>
+                  </div>
+                </div>
+                <div class="detail-card" data-detail="supply-chain-ai">
+                  <div class="detail-card-header">
+                    <span class="card-icon">🔗</span>
+                    <div>
+                      <h4>AI Supply Chain Security</h4>
+                      <p>AI models depend on OSS libraries, pre-trained weights, and external datasets — each a potential attack vector</p>
+                    </div>
+                    <span class="detail-card-hint">Click to see details</span>
+                  </div>
+                  <div class="detail-card-body">
+                    <h4>AI Model &amp; Software Supply Chain Security</h4>
+                    <div class="detail-split">
+                      <div class="detail-split-section">
+                        <div class="detail-split-label ms">🔷 Microsoft Products &amp; Features</div>
+                        <ul>
+                          <li>GitHub Advanced Security: dependency scanning, Dependabot auto-patching, secret detection</li>
+                          <li>Container image signing with Notation/ORAS for provenance verification</li>
+                          <li>SBOM generation extended to include ML model cards and dataset lineage</li>
+                        </ul>
+                      </div>
+                      <div class="detail-split-section">
+                        <div class="detail-split-label isd">🟢 How ISD Can Help</div>
+                        <ul>
+                          <li>Integrate dependency and vulnerability scanning into AI development pipelines</li>
+                          <li>Implement model provenance tracking and signed artifact verification</li>
+                          <li>Audit OSS libraries, pre-trained model weights, and third-party datasets for risks</li>
+                          <li>Establish full supply chain transparency with ML-extended SBOMs</li>
+                        </ul>
+                      </div>
+                    </div>
+                    <a href="https://learn.microsoft.com/en-us/azure/devops/repos/security/github-advanced-security-dependency-scanning" target="_blank" rel="noopener noreferrer" class="detail-card-link">Learn more about GitHub Advanced Security ↗</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="callout success">
+                <div class="callout-title">✅ ISD AI Security Services Value</div>
+                <p>Reduced risk by uncovering vulnerabilities before production, regulatory compliance across 800+ standards, and operational confidence to innovate securely without slowing development.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== Panel 5: AI SOC ===== -->
+        <div class="pillar-panel" id="ai-soc" data-panel="ai-soc">
+          <div class="pillar-panel-header">
+            <div class="pillar-number">5</div>
+            <div class="pillar-panel-summary">
+              <h3>🛡️ AI SOC / XDR</h3>
+              <p>Unified detection & response with AI-augmented SOC — from exposure management to IoT/OT security.</p>
+              <div class="pillar-tags-row">
+                <span class="pillar-tag">Defender XDR</span>
+                <span class="pillar-tag">Sentinel SIEM</span>
+                <span class="pillar-tag">Security Copilot</span>
+                <span class="pillar-tag">Exposure Management</span>
+                <span class="pillar-tag">Defender for IoT</span>
+              </div>
+            </div>
+            <div class="pillar-panel-toggle">
+              <span class="pillar-panel-cta">Explore →</span>
+              <span class="pillar-panel-chevron">▾</span>
+            </div>
+          </div>
+          <div class="pillar-panel-detail">
+            <div class="pillar-panel-detail-inner">
+              <p>SOCs face increasing pressure to detect and respond to threats faster while reducing operational burden. AI delivers the greatest impact only after strong foundations in identity, cloud, data security, and AI governance are established.</p>
+
+              <figure class="slide-figure slide-figure-panel">
+                <img src="images/slide19.png" alt="Legacy Security vs. AI-Era Security" class="slide-img" loading="lazy">
+                <figcaption>Legacy Security vs. AI-Era Security — the shift to integrated, AI-augmented SOC</figcaption>
+              </figure>
+
+              <div class="card-grid">
+                <div class="detail-card" data-detail="defender-xdr">
+                  <div class="detail-card-header">
+                    <span class="card-icon">🔧</span>
+                    <div>
+                      <h4>Microsoft Defender XDR</h4>
+                      <p>Consolidate and integrate security tooling — over 70% reduction in breach probability</p>
+                    </div>
+                    <span class="detail-card-hint">Click to see details</span>
+                  </div>
+                  <div class="detail-card-body">
+                    <h4>Microsoft Defender XDR</h4>
+                    <div class="detail-split">
+                      <div class="detail-split-section">
+                        <div class="detail-split-label ms">🔷 Microsoft Products &amp; Features</div>
+                        <ul>
+                          <li>Unified XDR across endpoints, identities, email, cloud apps, and IoT/OT</li>
+                          <li>Automated incident correlation and cross-signal intelligence</li>
+                          <li>70%+ reduction in breach probability and 20%+ TCO savings vs. multi-vendor</li>
+                        </ul>
+                      </div>
+                      <div class="detail-split-section">
+                        <div class="detail-split-label isd">🟢 How ISD Can Help</div>
+                        <ul>
+                          <li>Consolidate fragmented security tooling onto the Defender XDR suite</li>
+                          <li>Configure automated incident response playbooks and alert prioritization</li>
+                          <li>Eliminate redundant third-party tools and reduce alert fatigue</li>
+                          <li>Design and deploy unified security operations across all attack surfaces</li>
+                        </ul>
+                      </div>
+                    </div>
+                    <a href="https://learn.microsoft.com/en-us/defender-xdr/microsoft-365-defender" target="_blank" rel="noopener noreferrer" class="detail-card-link">Learn more about Defender XDR ↗</a>
+                  </div>
+                </div>
+                <div class="detail-card" data-detail="sentinel-siem">
+                  <div class="detail-card-header">
+                    <span class="card-icon">📊</span>
+                    <div>
+                      <h4>Microsoft Sentinel</h4>
+                      <p>Cloud-native SIEM — single source of truth for alerts and incidents across the enterprise</p>
+                    </div>
+                    <span class="detail-card-hint">Click to see details</span>
+                  </div>
+                  <div class="detail-card-body">
+                    <h4>Microsoft Sentinel SIEM</h4>
+                    <div class="detail-split">
+                      <div class="detail-split-section">
+                        <div class="detail-split-label ms">🔷 Microsoft Products &amp; Features</div>
+                        <ul>
+                          <li>Cloud-native SIEM: single source of truth for all security alerts and incidents</li>
+                          <li>300+ data connectors for Azure, M365, and third-party sources</li>
+                          <li>AI-powered analytics rules and hunting queries (KQL)</li>
+                          <li>Logic Apps integration for automated incident response playbooks</li>
+                        </ul>
+                      </div>
+                      <div class="detail-split-section">
+                        <div class="detail-split-label isd">🟢 How ISD Can Help</div>
+                        <ul>
+                          <li>Design custom analytics rules and configure data connectors for your environment</li>
+                          <li>Build automated SOAR playbooks for common incident response workflows</li>
+                          <li>Ingest Azure AI service logs, Copilot audit trails, and AI application telemetry</li>
+                          <li>Migrate from legacy SIEM to Sentinel with optimized data ingestion and cost management</li>
+                        </ul>
+                      </div>
+                    </div>
+                    <a href="https://learn.microsoft.com/en-us/azure/sentinel/overview" target="_blank" rel="noopener noreferrer" class="detail-card-link">Learn more about Microsoft Sentinel ↗</a>
+                  </div>
+                </div>
+                <div class="detail-card" data-detail="security-copilot">
+                  <div class="detail-card-header">
+                    <span class="card-icon">🤖</span>
+                    <div>
+                      <h4>Security Copilot</h4>
+                      <p>Redesign SOC processes to leverage AI — boost analyst productivity with AI Agents</p>
+                    </div>
+                    <span class="detail-card-hint">Click to see details</span>
+                  </div>
+                  <div class="detail-card-body">
+                    <h4>Microsoft Security Copilot</h4>
+                    <div class="detail-split">
+                      <div class="detail-split-section">
+                        <div class="detail-split-label ms">🔷 Microsoft Products &amp; Features</div>
+                        <ul>
+                          <li>Generative AI for the SOC: natural language investigation and KQL generation</li>
+                          <li>Automated alert chain summarization and executive incident reporting</li>
+                          <li>Custom AI agents and bots for repetitive security tasks</li>
+                          <li>Embedded across Defender XDR, Sentinel, Intune, and Entra</li>
+                        </ul>
+                      </div>
+                      <div class="detail-split-section">
+                        <div class="detail-split-label isd">🟢 How ISD Can Help</div>
+                        <ul>
+                          <li>Integrate Security Copilot into existing SOC workflows and runbooks</li>
+                          <li>Develop custom AI agents for repetitive triage and investigation tasks</li>
+                          <li>Redesign analyst roles to operate in an AI-augmented model</li>
+                          <li>Achieve faster MTTR, reduced analyst burnout, and scalable operations</li>
+                        </ul>
+                      </div>
+                    </div>
+                    <a href="https://learn.microsoft.com/en-us/copilot/security/microsoft-security-copilot" target="_blank" rel="noopener noreferrer" class="detail-card-link">Learn more about Security Copilot ↗</a>
+                  </div>
+                </div>
+                <div class="detail-card" data-detail="exposure-mgmt">
+                  <div class="detail-card-header">
+                    <span class="card-icon">🔍</span>
+                    <div>
+                      <h4>Security Exposure Management</h4>
+                      <p>Continuous attack surface discovery — find externally exposed AI endpoints before attackers do</p>
+                    </div>
+                    <span class="detail-card-hint">Click to see details</span>
+                  </div>
+                  <div class="detail-card-body">
+                    <h4>Microsoft Security Exposure Management &amp; EASM</h4>
+                    <div class="detail-split">
+                      <div class="detail-split-section">
+                        <div class="detail-split-label ms">🔷 Microsoft Products &amp; Features</div>
+                        <ul>
+                          <li>Unified attack surface view: assets, identities, and vulnerabilities in one graph</li>
+                          <li>External Attack Surface Management (EASM): continuous discovery of internet-facing assets</li>
+                          <li>Attack path analysis with prioritized critical asset protection</li>
+                        </ul>
+                      </div>
+                      <div class="detail-split-section">
+                        <div class="detail-split-label isd">🟢 How ISD Can Help</div>
+                        <ul>
+                          <li>Map AI-specific attack paths including shadow AI and exposed API endpoints</li>
+                          <li>Discover forgotten dev environments running AI models before attackers do</li>
+                          <li>Feed exposure data into Sentinel for proactive threat hunting</li>
+                          <li>Prioritize critical asset protection based on real-world exploitability</li>
+                        </ul>
+                      </div>
+                    </div>
+                    <a href="https://learn.microsoft.com/en-us/security-exposure-management/microsoft-security-exposure-management" target="_blank" rel="noopener noreferrer" class="detail-card-link">Learn more about Exposure Management ↗</a>
+                  </div>
+                </div>
+                <div class="detail-card" data-detail="iot-ot-security">
+                  <div class="detail-card-header">
+                    <span class="card-icon">🏭</span>
+                    <div>
+                      <h4>IoT/OT Security</h4>
+                      <p>AI-driven manufacturing and critical infrastructure require specialized OT threat detection &amp; network monitoring</p>
+                    </div>
+                    <span class="detail-card-hint">Click to see details</span>
+                  </div>
+                  <div class="detail-card-body">
+                    <h4>Defender for IoT &amp; OT Security</h4>
+                    <div class="detail-split">
+                      <div class="detail-split-section">
+                        <div class="detail-split-label ms">🔷 Microsoft Products &amp; Features</div>
+                        <ul>
+                          <li>Defender for IoT: agentless network detection and response for OT environments</li>
+                          <li>Asset inventory discovery for ICS/SCADA systems and legacy protocols</li>
+                          <li>Anomalous behavior detection and known ICS/SCADA threat alerting</li>
+                        </ul>
+                      </div>
+                      <div class="detail-split-section">
+                        <div class="detail-split-label isd">🟢 How ISD Can Help</div>
+                        <ul>
+                          <li>Integrate Defender for IoT telemetry into Sentinel for unified IT/OT visibility</li>
+                          <li>Build OT-specific incident response playbooks and alert rules</li>
+                          <li>Establish segmentation between IT, OT, and AI training networks</li>
+                          <li>Prevent lateral movement from compromised IoT devices into cloud AI workloads</li>
+                        </ul>
+                      </div>
+                    </div>
+                    <a href="https://learn.microsoft.com/en-us/azure/defender-for-iot/overview" target="_blank" rel="noopener noreferrer" class="detail-card-link">Learn more about Defender for IoT ↗</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==============================
+       05 — PHASED IMPLEMENTATION
+       ============================== -->
+  <section class="section" id="horizons">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-number">Section 05</div>
+        <h2>Phased Implementation: 3 Horizons
+        </h2>
+      </div>
+      <p class="section-lead">
+        Becoming a Frontier Firm is a journey. ISD recommends framing it in three horizons — aligning
+        with budget cycles, change capacity, and the customer's AI journey.
+      </p>
+
+      <!-- === Visual Horizon Map === -->
+      <div class="horizon-map">
+        <div class="horizon-map-header">
+          <div class="horizon-map-title">🗺️ Transformation Roadmap</div>
+          <div class="horizon-map-subtitle">Security Modernization Journey to Frontier Firm</div>
+        </div>
+
+        <!-- Arrow track -->
+        <div class="horizon-track">
+          <div class="horizon-track-line"></div>
+          <div class="horizon-track-arrow">▶</div>
+        </div>
+
+        <!-- Three horizon columns -->
+        <div class="horizon-cols">
+          <!-- H1 -->
+          <div class="horizon-col h1">
+            <div class="horizon-col-badge">H1</div>
+            <div class="horizon-col-time">Now → 6 months</div>
+            <div class="horizon-col-title">Quick Wins</div>
+            <div class="horizon-col-desc">Urgent gaps &amp; safe AI experimentation</div>
+            <div class="horizon-col-items">
+              <div class="horizon-chip">🔑 MFA &amp; Conditional Access</div>
+              <div class="horizon-chip">🛡️ Basic DLP for Copilot</div>
+              <div class="horizon-chip">🔍 Data Discovery (Purview)</div>
+              <div class="horizon-chip">📜 AI Usage Guidelines</div>
+            </div>
+            <div class="horizon-col-outcome">
+              <span class="horizon-outcome-icon">✅</span>
+              Trust &amp; confidence built
+            </div>
+          </div>
+
+          <div class="horizon-col-divider">
+            <div class="horizon-col-divider-line"></div>
+            <div class="horizon-col-divider-dot"></div>
+          </div>
+
+          <!-- H2 -->
+          <div class="horizon-col h2">
+            <div class="horizon-col-badge">H2</div>
+            <div class="horizon-col-time">6 → 18 months</div>
+            <div class="horizon-col-title">Build &amp; Integrate</div>
+            <div class="horizon-col-desc">Expand controls &amp; enterprise AI security</div>
+            <div class="horizon-col-items">
+              <div class="horizon-chip">🛡️ Defender &amp; Sentinel Rollout</div>
+              <div class="horizon-chip">🏷️ Purview Labeling for AI</div>
+              <div class="horizon-chip">🔒 Zero Trust Enforcement</div>
+              <div class="horizon-chip">⚙️ DevSecOps for AI Models</div>
+            </div>
+            <div class="horizon-col-outcome">
+              <span class="horizon-outcome-icon">🚀</span>
+              Foundation for AI adoption
+            </div>
+          </div>
+
+          <div class="horizon-col-divider">
+            <div class="horizon-col-divider-line"></div>
+            <div class="horizon-col-divider-dot"></div>
+          </div>
+
+          <!-- H3 -->
+          <div class="horizon-col h3">
+            <div class="horizon-col-badge">H3</div>
+            <div class="horizon-col-time">18+ months</div>
+            <div class="horizon-col-title">Optimize &amp; Automate</div>
+            <div class="horizon-col-desc">Frontier Security state</div>
+            <div class="horizon-col-items">
+              <div class="horizon-chip">📊 Automated Compliance (800+)</div>
+              <div class="horizon-chip">🤖 Security Copilot in SOC</div>
+              <div class="horizon-chip">🔄 Continuous Access Reviews</div>
+              <div class="horizon-chip">🔴 AI-Powered Red Teaming</div>
+            </div>
+            <div class="horizon-col-outcome">
+              <span class="horizon-outcome-icon">🏆</span>
+              AI at scale — Frontier Firm
+            </div>
+          </div>
+        </div>
+
+        <!-- Domain swim-lanes -->
+        <div class="horizon-lanes">
+          <div class="horizon-lanes-label">Workstreams</div>
+          <div class="horizon-lane-row">
+            <div class="horizon-lane" style="--lane-color: #0078d4;"><span class="horizon-lane-icon">🔑</span> Identity</div>
+            <div class="horizon-lane" style="--lane-color: #50e6ff;"><span class="horizon-lane-icon">☁️</span> Cloud</div>
+            <div class="horizon-lane" style="--lane-color: #5c2d91;"><span class="horizon-lane-icon">🗄️</span> Data</div>
+            <div class="horizon-lane" style="--lane-color: #ff8c00;"><span class="horizon-lane-icon">🤖</span> AI Gov</div>
+            <div class="horizon-lane" style="--lane-color: #107c10;"><span class="horizon-lane-icon">🛡️</span> SOC/XDR</div>
+          </div>
+          <div class="horizon-lane-bars">
+            <div class="horizon-bar" style="--bar-color: #0078d4; --bar-start: 0%; --bar-width: 40%;"></div>
+            <div class="horizon-bar" style="--bar-color: #50e6ff; --bar-start: 5%; --bar-width: 55%;"></div>
+            <div class="horizon-bar" style="--bar-color: #5c2d91; --bar-start: 0%; --bar-width: 70%;"></div>
+            <div class="horizon-bar" style="--bar-color: #ff8c00; --bar-start: 20%; --bar-width: 80%;"></div>
+            <div class="horizon-bar" style="--bar-color: #107c10; --bar-start: 35%; --bar-width: 65%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <h3>Detailed Breakdown</h3>
+
+      <div class="timeline">
+        <!-- Horizon 1 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-label">Horizon 1 — Now to 6 months</div>
+          <div class="timeline-title">"Quick Wins"</div>
+          <div class="timeline-body">
+            <p>Focus on urgent gaps and enable safe AI experimentation / PoCs</p>
+            <ul>
+              <li>Implement MFA and conditional access for all identities</li>
+              <li>Apply basic DLP policies for AI tools (e.g., Copilot) to prevent accidental data leakage</li>
+              <li>Introduce sensitive data discovery with Microsoft Purview</li>
+              <li>Establish AI usage guidelines and enable Azure OpenAI content filters</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Horizon 2 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-label">Horizon 2 — 6 to 18 months</div>
+          <div class="timeline-title">"Build &amp; Integrate"</div>
+          <div class="timeline-body">
+            <p>Expand security controls and integrate AI into enterprise security posture</p>
+            <ul>
+              <li>Roll out Microsoft Defender and Sentinel across identity, data & cloud workloads</li>
+              <li>Continue Purview deployment — extend labeling / DLP to AI agents and custom GPT models</li>
+              <li>Enforce Zero Trust policies on critical cloud apps and AI services</li>
+              <li>Introduce DevSecOps for AI models — gated pipelines and vulnerability scans</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Horizon 3 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-label">Horizon 3 — 18+ months</div>
+          <div class="timeline-title">"Optimize &amp; Automate"</div>
+          <div class="timeline-body">
+            <p>Achieve the "Frontier" Security state with advanced automation and AI-driven defenses</p>
+            <ul>
+              <li>Automate compliance tracking across 800+ global regulations using Purview and Azure Audit</li>
+              <li>Enable AI-driven threat analytics in SOC — integrate Security Copilot for predictive insights</li>
+              <li>Implement continuous access reviews and automated policy tuning</li>
+              <li>Conduct AI-powered red teaming to validate resilience of generative AI systems</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🗺️ Customer-Specific Plan</div>
+        <p>ISD uses the 3-horizon model in customer conversations to develop a customer-specific plan.
+        This plan is split into phases and workstreams that deliver security modernization iteratively,
+        with value at each step.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==============================
+       06 — CASE STUDY: KANTAR
+       ============================== -->
+  <section class="section" id="case-study">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-number">Section 06</div>
+        <h2>Case Study
+        </h2>
+      </div>
+      <div class="case-study">
+        <div class="case-study-header">
+          <span class="case-study-badge">Customer Story</span>
+          <!-- Kantar logo -->
+          <svg class="kantar-logo" viewBox="0 0 320 60" xmlns="http://www.w3.org/2000/svg" aria-label="Kantar">
+            <defs>
+              <linearGradient id="kantar-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#00c4b3"/>
+                <stop offset="100%" stop-color="#0078d4"/>
+              </linearGradient>
+            </defs>
+            <text x="0" y="44" font-family="'Segoe UI', Arial, sans-serif" font-size="48" font-weight="700" fill="url(#kantar-grad)" letter-spacing="3">KANTAR</text>
+          </svg>
+          <h3>Enterprise Security Transformation</h3>
+          <p class="case-subtitle">Multinational leader in brand equity &amp; consumer insights consulting</p>
+        </div>
+
+        <p>
+          Kantar partnered with Microsoft ISD to deliver a <strong>complete transformation of enterprise security</strong>,
+          ultimately resulting in the rollout of Microsoft's AI Security Services — enabling Kantar to pursue
+          GenAI and Agentic AI initiatives with confidence.
+        </p>
+
+        <!-- Key Results -->
+        <div class="case-key-results">
+          <div class="case-key-result">
+            <div class="value">18</div>
+            <div class="label">Month Program</div>
+          </div>
+          <div class="case-key-result">
+            <div class="value">300+</div>
+            <div class="label">Azure Subscriptions Secured</div>
+          </div>
+          <div class="case-key-result">
+            <div class="value">7</div>
+            <div class="label">GenAI Use Cases Supported</div>
+          </div>
+          <div class="case-key-result">
+            <div class="value">✓</div>
+            <div class="label">Secure &amp; Compliant by Default</div>
+          </div>
+        </div>
+
+        <!-- Visual Engagement Phases -->
+        <h4 class="case-phase-title">ISD Security Engagement Phases</h4>
+        <div class="case-phases">
+          <div class="case-phase">
+            <div class="case-phase-badge">Phase 1</div>
+            <div class="case-phase-label">Assessment &amp; Foundation</div>
+            <div class="case-phase-time">Months 1–4</div>
+            <div class="case-phase-items">
+              <span class="case-phase-chip identity">🔑 Identity Modernization</span>
+              <span class="case-phase-chip identity">🔐 Entra ID Migration</span>
+              <span class="case-phase-chip cloud">📊 Security Posture Baseline</span>
+              <span class="case-phase-chip cloud">☁️ Azure Subscription Audit</span>
+            </div>
+          </div>
+          <div class="case-phase-arrow">→</div>
+          <div class="case-phase">
+            <div class="case-phase-badge">Phase 2</div>
+            <div class="case-phase-label">Build &amp; Harden</div>
+            <div class="case-phase-time">Months 5–12</div>
+            <div class="case-phase-items">
+              <span class="case-phase-chip cloud">🛡️ Defender for Cloud Rollout</span>
+              <span class="case-phase-chip data">🏷️ Purview DLP &amp; Classification</span>
+              <span class="case-phase-chip cloud">🔒 Zero Trust Enforcement</span>
+              <span class="case-phase-chip soc">📊 Sentinel SIEM Deployment</span>
+            </div>
+          </div>
+          <div class="case-phase-arrow">→</div>
+          <div class="case-phase">
+            <div class="case-phase-badge">Phase 3</div>
+            <div class="case-phase-label">AI Security &amp; Innovation</div>
+            <div class="case-phase-time">Months 13–18</div>
+            <div class="case-phase-items">
+              <span class="case-phase-chip ai">🤖 AI Security Framework</span>
+              <span class="case-phase-chip ai">🔴 AI Red Teaming</span>
+              <span class="case-phase-chip ai">📜 AI Governance Policies</span>
+              <span class="case-phase-chip soc">🤖 Security Copilot Integration</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pillar contribution map -->
+        <h4 class="case-phase-title">Security Pillars Addressed</h4>
+        <div class="case-pillar-map">
+          <div class="case-pillar-bar">
+            <div class="case-pillar-bar-label">🔑 Identity</div>
+            <div class="case-pillar-bar-track">
+              <div class="case-pillar-bar-fill identity" style="width: 30%;" title="Months 1–6"></div>
+            </div>
+            <span class="case-pillar-bar-note">Entra ID, MFA, PIM</span>
+          </div>
+          <div class="case-pillar-bar">
+            <div class="case-pillar-bar-label">☁️ Cloud</div>
+            <div class="case-pillar-bar-track">
+              <div class="case-pillar-bar-fill cloud" style="width: 65%;" title="Months 1–12"></div>
+            </div>
+            <span class="case-pillar-bar-note">300+ subscriptions secured</span>
+          </div>
+          <div class="case-pillar-bar">
+            <div class="case-pillar-bar-label">🗄️ Data</div>
+            <div class="case-pillar-bar-track">
+              <div class="case-pillar-bar-fill data" style="width: 55%;" title="Months 5–14"></div>
+            </div>
+            <span class="case-pillar-bar-note">Purview DLP &amp; Classification</span>
+          </div>
+          <div class="case-pillar-bar">
+            <div class="case-pillar-bar-label">🤖 AI Gov</div>
+            <div class="case-pillar-bar-track">
+              <div class="case-pillar-bar-fill ai" style="width: 40%; margin-left: 60%;" title="Months 13–18"></div>
+            </div>
+            <span class="case-pillar-bar-note">7 GenAI use cases</span>
+          </div>
+          <div class="case-pillar-bar">
+            <div class="case-pillar-bar-label">🛡️ SOC</div>
+            <div class="case-pillar-bar-track">
+              <div class="case-pillar-bar-fill soc" style="width: 50%; margin-left: 50%;" title="Months 10–18"></div>
+            </div>
+            <span class="case-pillar-bar-note">Sentinel + Security Copilot</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout success" style="margin-top:32px;">
+        <div class="callout-title">🏆 Outcome</div>
+        <p>Kantar now operates with a <strong>Secure and Compliant by Default</strong> posture, supporting 7 GenAI
+        use cases with continuous monitoring and optimization. Their journey illustrates how ISD delivers
+        foundational security modernization that enables business to scale responsible AI innovation.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==============================
+       07 — CONCLUSION
+       ============================== -->
+  <section class="section" id="conclusion">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-number">Section 07</div>
+        <h2>Conclusion &amp; Recommended Next Steps
+        </h2>
+      </div>
+      <p class="section-lead">
+        To become a Frontier Firm, organizations must evolve their cyber strategy, architecture, and operations
+        to support AI adoption. With Microsoft's support, businesses can advance AI securely and confidently.
+      </p>
+
+      <h3>Recommended Next Steps</h3>
+      <div class="takeaway-grid">
+        <div class="takeaway">
+          <div class="takeaway-icon" style="background:rgba(0,120,212,0.15);font-size:1.4rem;font-weight:700;color:var(--ms-light-blue)">1</div>
+          <div>
+            <h4>Engage ISD Security Early</h4>
+            <p>Engage an ISD Security architect early via <strong>Custom Solutioning Deal Shaping Support Request</strong> to work closely with the customer's cyber team. As part of the pursuit, propose a <strong>Frontier Security Strategy Session</strong> to assess where the customer is on their security and AI journey. ISD can tailor the 3-horizon plan to the customer's context and develop an actionable roadmap.</p>
+          </div>
+        </div>
+        <div class="takeaway">
+          <div class="takeaway-icon" style="background:rgba(0,120,212,0.15);font-size:1.4rem;font-weight:700;color:var(--ms-light-blue)">2</div>
+          <div>
+            <h4>Bring the Customer's Cyber Team Into AI Discussions</h4>
+            <p>Ensure you bring the customer's Cyber team into AI / Frontier discussions <strong>as soon as</strong> the customer starts identifying use-cases. Include the CISO, cloud architects, and AI leads to ensure security is embedded into the AI strategy from the start — not bolted on later.</p>
+          </div>
+        </div>
+        <div class="takeaway">
+          <div class="takeaway-icon" style="background:rgba(0,120,212,0.15);font-size:1.4rem;font-weight:700;color:var(--ms-light-blue)">3</div>
+          <div>
+            <h4>Security to Drive Progress, Not Just Defend</h4>
+            <p>Instead of thinking about security as a way to keep threats out, help organizations see it as a powerful <strong>catalyst for innovation</strong>. By transforming the approach from "security to defend" to "security to drive progress," we open the door to the full potential of AI — enabling businesses to grow with confidence and truly become Frontier Firms.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout success" style="margin-top:40px;">
+        <div class="callout-title">🚀 The Mindset Shift</div>
+        <p>Instead of "security to defend," embrace <strong>"security to drive progress."</strong>
+        This approach lets businesses grow with confidence, adapt quickly, and truly become "Frontier Firms."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- === CTA === -->
+  <section class="cta-section">
+    <h2>Ready to Secure Your AI Future?</h2>
+    <p>Take the next step toward becoming a Frontier Firm — start with a quick assessment or schedule a strategy session with a Microsoft Security Architect.</p>
+    <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;">
+      <a href="#executive-summary" class="btn-primary">Back to Top →</a>
+      <a href="#horizons" class="btn-secondary">View Roadmap</a>
+      <a href="assessment.html" class="btn-secondary">📋 Quick Assessment</a>
+    </div>
+  </section>
+
+  <!-- === FOOTER === -->
+  <footer class="site-footer">
+    <p>Microsoft ISD &middot; Security Services &middot; Securing the Frontier v2.0</p>
+    <p style="margin-top:4px;">Aanya Hagiwara &middot; Security Architect &middot; ISD Custom Solutioning</p>
+  </footer>
+
+</main>
+
+<!-- Back to Top -->
+<button class="back-to-top" aria-label="Back to top">↑</button>
+
+<script src="js/main.js"></script>
+</body>
+</html>

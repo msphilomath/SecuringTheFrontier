@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎬 Talk Script — Securing the Frontier</title>
+<style>
+/* --- CSS Custom Properties --- */
+:root {
+  --ms-blue: #0078d4;
+  --ms-dark-blue: #003a6c;
+  --ms-light-blue: #50e6ff;
+  --ms-accent: #5c2d91;
+  --ms-green: #107c10;
+  --ms-yellow: #ffb900;
+  --ms-red: #d13438;
+  --ms-orange: #ff8c00;
+  --bg-primary: #0a0f1a;
+  --bg-secondary: #111827;
+  --bg-card: #1a2332;
+  --bg-card-hover: #1f2b3d;
+  --text-primary: #f0f4f8;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --border-color: rgba(255, 255, 255, 0.08);
+  --border-glow: rgba(0, 120, 212, 0.3);
+  --transition-fast: 0.2s ease;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* --- Page Header --- */
+.ts-page-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 28px;
+  background: rgba(10,15,26,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
+}
+.ts-page-header h1 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ts-page-header h1 span {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+.ts-header-actions {
+  display: flex;
+  gap: 8px;
+}
+.ts-header-actions button {
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.ts-header-actions button:hover {
+  border-color: var(--ms-blue);
+  color: var(--text-primary);
+  background: var(--bg-card-hover);
+}
+
+/* --- Main Container --- */
+.ts-page-body {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 20px 24px 60px;
+}
+
+/* Section toggles */
+.ts-section { margin-bottom: 6px; }
+.ts-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  cursor: pointer;
+  color: var(--text-primary);
+  font-size: 0.88rem;
+  transition: all var(--transition-fast);
+}
+.ts-toggle:hover { border-color: var(--ms-blue); background: var(--bg-card-hover); }
+.ts-toggle.open {
+  border-color: var(--ms-blue);
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  background: rgba(0,120,212,0.06);
+}
+.ts-num {
+  font-size: 0.7rem; font-weight: 800; color: var(--ms-blue);
+  background: rgba(0,120,212,0.12); padding: 3px 8px; border-radius: 6px; flex-shrink: 0;
+}
+.ts-title { flex: 1; font-weight: 600; text-align: left; }
+.ts-time { font-size: 0.7rem; color: var(--text-muted); flex-shrink: 0; }
+.ts-chev { font-size: 0.75rem; color: var(--text-muted); transition: transform 0.2s ease; flex-shrink: 0; }
+.ts-toggle.open .ts-chev { transform: rotate(180deg); }
+
+/* Content */
+.ts-content {
+  max-height: 0; overflow: hidden; transition: max-height 0.35s ease;
+  background: var(--bg-card); border: 1px solid var(--ms-blue); border-top: none;
+  border-bottom-left-radius: 10px; border-bottom-right-radius: 10px; opacity: 0;
+}
+.ts-content.open {
+  max-height: 30000px; opacity: 1; padding: 4px 20px 20px;
+  transition: max-height 0.5s ease, opacity 0.3s ease;
+}
+
+/* Blocks */
+.ts-block {
+  margin-top: 16px; padding: 14px 16px; border-radius: 8px;
+  border-left: 3px solid var(--border-color);
+}
+.ts-block.ts-opening { background: rgba(0,120,212,0.04); border-left-color: var(--ms-blue); }
+.ts-block.ts-key { background: rgba(80,230,255,0.03); border-left-color: var(--ms-light-blue); }
+.ts-block.ts-question { background: rgba(255,185,0,0.04); border-left-color: var(--ms-yellow); }
+.ts-block.ts-transition { background: rgba(92,45,145,0.04); border-left-color: var(--ms-accent); }
+.ts-block.ts-tip { background: rgba(16,124,16,0.04); border-left-color: var(--ms-green); }
+.ts-block.ts-pattern { background: rgba(0,120,212,0.05); border-left-color: var(--ms-blue); border: 1px solid rgba(0,120,212,0.15); border-left-width: 3px; }
+
+.ts-intent {
+  margin-top: 0.5rem; padding: 0.5rem 0.75rem; background: rgba(255,185,0,0.06);
+  border-radius: 6px; font-size: 0.82rem; line-height: 1.5; color: rgba(255,255,255,0.6); font-style: italic;
+}
+.ts-intent strong {
+  color: var(--ms-yellow); font-style: normal; font-size: 0.72rem;
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+
+.ts-label {
+  font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 8px;
+}
+.ts-block p { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; margin: 0; }
+.ts-block ul { list-style: none; padding: 0; margin: 0; }
+.ts-block ul li {
+  font-size: 0.84rem; color: var(--text-secondary); line-height: 1.6;
+  padding: 4px 0 4px 18px; position: relative;
+}
+.ts-block ul li::before {
+  content: '•'; position: absolute; left: 0; color: var(--ms-blue); font-weight: 700;
+}
+
+/* Slide reference blocks */
+.ts-block.ts-slide { background: rgba(255,255,255,0.02); border-left-color: var(--ms-orange); }
+.ts-slide-ref {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 6px;
+}
+.ts-slide-thumb {
+  flex-shrink: 0;
+  width: 180px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.ts-slide-thumb:hover {
+  transform: scale(1.04);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+.ts-slide-info { flex: 1; min-width: 0; }
+.ts-slide-name {
+  font-size: 0.78rem; font-weight: 700; color: var(--ms-orange);
+  margin-bottom: 4px;
+}
+.ts-slide-desc {
+  font-size: 0.82rem; color: var(--text-secondary); line-height: 1.55; margin: 0;
+}
+.ts-slide-talk {
+  margin-top: 8px; font-size: 0.82rem; color: var(--text-secondary); line-height: 1.55;
+  font-style: italic; border-left: 2px solid rgba(255,140,0,0.3); padding-left: 10px;
+}
+
+/* Pattern badge */
+.ts-pattern-badge {
+  display: inline-block;
+  font-size: 0.65rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+  padding: 3px 10px; border-radius: 20px; margin-bottom: 10px;
+}
+.ts-pattern-badge.pattern-a { background: rgba(0,120,212,0.15); color: var(--ms-blue); }
+.ts-pattern-badge.pattern-b { background: rgba(92,45,145,0.15); color: #b4a0ff; }
+
+/* Footer note */
+.ts-footer-note {
+  margin-top: 20px; padding: 16px 18px; background: var(--bg-card);
+  border: 1px solid var(--border-color); border-radius: 10px;
+}
+.ts-footer-note p { font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; margin: 0; }
+
+@media (max-width: 640px) {
+  .ts-page-body { padding: 12px 12px 40px; }
+  .ts-page-header { padding: 12px 16px; }
+  .ts-toggle { padding: 10px 12px; font-size: 0.82rem; }
+}
+
+/* scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ms-blue); }
+</style>
+</head>
+<body>
+
+<div class="ts-page-header">
+  <h1>🎬 Talk Script <span>Securing the Frontier — Presenter Guide</span></h1>
+  <div class="ts-header-actions">
+    <button onclick="document.querySelectorAll('.ts-content').forEach(c=>{c.classList.add('open');c.previousElementSibling.classList.add('open')})">Expand All</button>
+    <button onclick="document.querySelectorAll('.ts-content').forEach(c=>{c.classList.remove('open');c.previousElementSibling.classList.remove('open')})">Collapse All</button>
+  </div>
+</div>
+
+<div class="ts-page-body">
+
+  <div class="ts-section">
+    <button class="ts-toggle" data-ts="0">
+      <span class="ts-num">01</span>
+      <span class="ts-title">Executive Summary</span>
+      <span class="ts-time">⏱ 2 min</span>
+      <span class="ts-chev">▾</span>
+    </button>
+    <div class="ts-content" id="ts-c-0">
+      <div class="ts-block ts-opening">
+        <div class="ts-label">🌟 Opening</div>
+        <p>&ldquo;Thank you for joining today. I'd like to share Microsoft's perspective on why security is the foundation for AI success — and how your organization can become what we call a <em>Frontier Firm</em>.&rdquo;</p>
+      </div>
+      <div class="ts-block ts-question">
+        <div class="ts-label">❓ Ice-Breaker / Needs Discovery</div>
+        <p>&ldquo;Before I dive in — what's the most exciting AI initiative your organization is working on right now?&rdquo;</p>
+        <div class="ts-intent"><strong>Intent:</strong> Understand the customer's AI priorities so you can tailor the entire presentation to what matters most to them. Their answer determines which pillars to emphasize later.</div>
+      </div>
+      <div class="ts-block ts-key">
+        <div class="ts-label">💡 Key Messages — 4 Principles for AI-Era Security</div>
+        <ul>
+          <li><strong>Security Is an Enabler, Not a Blocker:</strong> Organizations that embed security into every AI initiative don't just mitigate risk — they accelerate adoption. A security-first approach builds the trust needed for AI to scale across the enterprise</li>
+          <li><strong>80% of organizations</strong> cite sensitive data loss as their top concern when employees use AI tools, and <strong>over half of data breaches stem from insider risks</strong> — making proactive data security essential from day one</li>
+          <li><strong>Microsoft Practices What It Preaches (SFI):</strong> The <strong>Secure Future Initiative</strong> — launched in late 2023 — is a multi-year, enterprise-wide transformation that ties every employee's performance review to security outcomes, restructures engineering teams around security-first principles, and applies lessons learned from incidents to harden all products and services. The same security rigor protecting Microsoft's own infrastructure is built into the products customers deploy</li>
+          <li><strong>An Integrated Platform Beats Point Solutions:</strong> <strong>Microsoft 365 E5</strong> provides stronger protection with less complexity and lower cost than managing dozens of disconnected tools. As AI agents join your workforce as non-human identities, this cross-signal integration becomes essential for maintaining visibility and control</li>
+          <li><strong>Proven Engagement Models:</strong> Whether it's Identity Modernization, Cloud Security, Data Protection for AI, or SOC Modernization — there are structured, phased approaches to meet you where you are and deliver value fast</li>
+          <li>ISD has guided <strong>55+ enterprise customers</strong> through this journey</li>
+        </ul>
+      </div>
+      <div class="ts-block ts-question">
+        <div class="ts-label">❓ Stakeholder Mapping</div>
+        <p>&ldquo;Who in your organization is driving the AI agenda? Is the CISO involved in those conversations, or is security separate from the AI team today?&rdquo;</p>
+        <div class="ts-intent"><strong>Intent:</strong> Identify decision-makers and uncover organizational silos. If CISO is not involved in AI discussions, this is a key gap ISD can help bridge.</div>
+      </div>
+      <div class="ts-block ts-transition">
+        <div class="ts-label">➡️ Transition</div>
+        <p>&ldquo;Let me start by explaining what we mean by Frontier Firm and why it matters for your AI strategy.&rdquo;</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ts-section">
+    <button class="ts-toggle" data-ts="1">
+      <span class="ts-num">02</span>
+      <span class="ts-title">The Frontier Firm Imperative</span>
+      <span class="ts-time">⏱ 3 min</span>
+      <span class="ts-chev">▾</span>
+    </button>
+    <div class="ts-content" id="ts-c-1">
+      <div class="ts-block ts-opening">
+        <div class="ts-label">🌟 Opening</div>
+        <p>&ldquo;So what exactly is a Frontier Firm? Let me explain this concept briefly — it's core to understanding why this conversation matters.&rdquo;</p>
+      </div>
+      <div class="ts-block ts-key">
+        <div class="ts-label">💡 What Is a Frontier Firm?</div>
+        <ul>
+          <li><strong>Definition:</strong> A Frontier Firm is a human-led organization that strategically integrates AI agents into every layer of its operations — from customer service to supply chain to security</li>
+          <li><strong>Origin:</strong> The term comes from Microsoft's 2025 Work Trend Index. It reflects the next evolution beyond &ldquo;digital transformation&rdquo; — where AI doesn't just assist, but <em>autonomously acts</em> alongside humans</li>
+          <li><strong>Key shift:</strong> Employees move from doing tasks to <em>orchestrating AI agents</em> that execute at scale. Think of it as every worker having a team of AI specialists</li>
+          <li><strong>3 characteristics:</strong> (1) AI-augmented workforce, (2) Agent-driven processes, (3) Trusted and governed AI systems</li>
+          <li><strong>Why security matters:</strong> If AI agents can read your data, access your APIs, and act on behalf of users — they must be <em>trustworthy</em>. Without security and governance, Frontier Firms collapse into chaos</li>
+        </ul>
+      </div>
+      <div class="ts-block ts-key">
+        <div class="ts-label">💡 5 Frontier Firm Imperatives</div>
+        <ul>
+          <li><strong>🛡️ Trust as Foundation:</strong> Whether a customer interacting with an AI chatbot or an employee relying on Copilot — trust is the bedrock. Without it, AI adoption stalls and transformation fails</li>
+          <li><strong>📈 AI at Scale:</strong> Frontier Firms need security to preserve automation, decision-making, and agility benefits of AI. Security ensures these advantages aren't undermined by threats</li>
+          <li><strong>🤖 AI Agent Identity Governance:</strong> AI agents are digital employees — each one is a non-human identity that needs proper governance, least-privilege access, and credential-free authentication</li>
+          <li><strong>📊 Copilot Readiness = Data Readiness:</strong> M365 Copilot amplifies existing permission gaps; overshared data becomes instantly discoverable by AI. Organizations must audit permissions, apply sensitivity labels, and configure DLP <em>before</em> Copilot rollout</li>
+          <li><strong>🚀 Security as Enabler:</strong> Security isn't just defense — it's a catalyst for innovation. Framing security to drive progress opens the door to AI's full potential, enabling businesses to grow with confidence</li>
+        </ul>
+      </div>
+      <div class="ts-block ts-tip">
+        <div class="ts-label">💬 Seller Tip</div>
+        <p>Customers often haven't heard "Frontier Firm" yet. Frame it as: &ldquo;Think of it as the next phase after digital transformation — where AI doesn't just help your people, it works <em>alongside</em> them as autonomous agents. But for that to work, you need a security foundation you can trust.&rdquo;</p>
+      </div>
+      <div class="ts-block ts-key">
+        <div class="ts-label">💡 Key Messages</div>
+        <ul>
+          <li>Most companies are on a 2–5 year journey to become Frontier Firms</li>
+          <li>Satya Nadella: <em>&ldquo;If you're faced with the tradeoff between security and another priority — Do security.&rdquo;</em></li>
+          <li>Three pillars of trust: transparency, accountability, resilience</li>
+        </ul>
+      </div>
+      <div class="ts-block ts-question">
+        <div class="ts-label">❓ AI Journey Discovery</div>
+        <p>&ldquo;Where is your organization on the AI journey? Are you already deploying Copilot, building custom AI, or still exploring?&rdquo;</p>
+        <div class="ts-intent"><strong>Intent:</strong> Gauge AI maturity to determine how urgent the security conversation is. Production = urgent gaps; Planning = opportunity to build security-first from day one.</div>
+      </div>
+      <div class="ts-block ts-question">
+        <div class="ts-label">❓ Trust &amp; Confidence Check</div>
+        <p>&ldquo;Do your employees and leadership feel confident that your AI systems are handling data responsibly? Have there been any concerns raised internally?&rdquo;</p>
+        <div class="ts-intent"><strong>Intent:</strong> Surface latent trust issues. If employees don't trust AI, adoption stalls. This creates urgency for governance and transparency measures — core ISD value.</div>
+      </div>
+      <div class="ts-block ts-transition">
+        <div class="ts-label">➡️ Transition</div>
+        <p>&ldquo;The urgency becomes clearer when you see the threat landscape your AI investments are entering…&rdquo;</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ts-section">
+    <button class="ts-toggle" data-ts="2">
+      <span class="ts-num">03</span>
+      <span class="ts-title">Evolving Threat Landscape</span>
+      <span class="ts-time">⏱ 4 min</span>
+      <span class="ts-chev">▾</span>
+    </button>
+    <div class="ts-content" id="ts-c-2">
+      <div class="ts-block ts-opening">
+        <div class="ts-label">🌟 Opening</div>
+        <p>&ldquo;Let me share some numbers that illustrate what we're facing. Microsoft processes 84 trillion security signals daily — blocks 600 million identity attacks every day — and stops 7,000 password attacks per second.&rdquo;</p>
+      </div>
+      <div class="ts-block ts-slide">
+        <div class="ts-label">🖼️ Slide — AI Attack Surface</div>
+        <div class="ts-slide-ref">
+          <img src="images/slide7.png" class="ts-slide-thumb" alt="AI Attack Surface">
+          <div class="ts-slide-info">
+            <div class="ts-slide-name">AI Attack Surface</div>
+            <p class="ts-slide-desc">Shows how AI extends the attack surface across prompts, orchestration, plug-ins, models, and agents.</p>
+            <p class="ts-slide-talk">&ldquo;Those are the numbers — and this slide shows <em>where</em> those threats land. AI creates entirely new attack surfaces that didn't exist before — from prompt injection at the input layer to agent hijacking at the orchestration layer. Let me walk through the specific techniques we're seeing.&rdquo;</p>
+          </div>
+        </div>
+      </div>
+      <div class="ts-block ts-key">
+        <div class="ts-label">💡 Key Messages — AI-Specific Threats (8 attack techniques)</div>
+        <ul>
+          <li><strong>Prompt Injection (Direct &amp; Indirect):</strong> Craft malicious inputs to hijack model behavior; indirect injection via documents, emails, or web content processed by AI agents</li>
+          <li><strong>Data &amp; RAG Poisoning:</strong> Corrupt training data or retrieval-augmented knowledge bases to bias model outputs, implant backdoors, or degrade accuracy</li>
+          <li><strong>AI Agent Hijacking:</strong> Exploit autonomous AI agents through tool manipulation, goal override, or chain-of-thought deception to perform unauthorized actions</li>
+          <li><strong>Model Theft &amp; Extraction:</strong> Reverse-engineer proprietary models through API probing or steal model weights from insecure infrastructure</li>
+          <li><strong>Deepfake Social Engineering:</strong> AI-generated voice cloning, video deepfakes, and hyper-realistic phishing at unprecedented scale — <em>Jasper Sleet</em> uses FaceSwap for forged IDs</li>
+          <li><strong>AI-Assisted Malware Dev:</strong> LLMs generate, debug, and reimplement malware; <em>Coral Sleet</em> jailbreaks models to produce payloads bypassing built-in safeguards</li>
+          <li><strong>AI Services as C2 Channels:</strong> <em>SesameOp</em> backdoor uses OpenAI Assistants API for command-and-control, blending malicious traffic with legitimate AI calls</li>
+          <li><strong>AI Memory Poisoning:</strong> Hidden prompts bias AI assistant memory, manipulate future responses, and influence enterprise decision-making</li>
+        </ul>
+      </div>
+      <div class="ts-block ts-slide">
+        <div class="ts-label">🖼️ Slide — AI Threat Landscape Layers</div>
+        <div class="ts-slide-ref">
+          <img src="images/slide9.png" class="ts-slide-thumb" alt="AI Threat Landscape Layers">
+          <div class="ts-slide-info">
+            <div class="ts-slide-name">AI Threat Landscape Layers</div>
+            <p class="ts-slide-desc">Maps threats across usage, application, platform, and model layers.</p>
+            <p class="ts-slide-talk">&ldquo;Now zoom out — this slide maps the full threat landscape by layer. From end-user usage down to the foundational model layer, each requires different security controls. And it's not just AI-native threats — traditional attacks are being amplified too.&rdquo;</p>
+          </div>
+        </div>
+      </div>
+      <div class="ts-block ts-key">
+        <div class="ts-label">💡 Traditional Threats Amplified by AI</div>
+        <ul>
+          <li><strong>Identity Compromise:</strong> 600M+ identity attacks/day using password spray, token theft, AiTM relay, and MFA fatigue — the #1 entry point</li>
+          <li><strong>AI-Enhanced Phishing &amp; BEC:</strong> Tycoon2FA delivers tens of millions of emails to 500K+ orgs/month; AiTM proxies bypass standard MFA; <strong>QR-code phishing surged 400%</strong></li>
+          <li><strong>Human-Operated Ransomware:</strong> Up <strong>3.5×</strong> year over year; attackers dwell inside networks and deploy <strong>double or triple extortion</strong> tactics; lateral movement in <strong>under 60 minutes</strong></li>
+          <li><strong>Cloud &amp; SaaS Misconfiguration:</strong> Over-privileged workload identities, exposed AI endpoints, and shadow AI deployments. <strong>Service-to-service workloads — including AI agents with elevated privileges</strong> — represent a critical blind spot; each autonomous agent is a non-human identity that must be governed with the same rigor as human users</li>
+          <li><strong>Supply Chain &amp; SEO Poisoning:</strong> Compromise OSS packages, poison model weights, distribute malicious AI plugins, lure victims via SEO-poisoned fake tool downloads (<em>Storm-2561</em>)</li>
+        </ul>
+      </div>
+      <div class="ts-block ts-tip">
+        <div class="ts-label">💬 Threat Actor Reference</div>
+        <p>Named threat actors to cite: <strong>Jasper Sleet</strong> (FaceSwap forged IDs), <strong>Coral Sleet</strong> (jailbreaking models for payloads), <strong>Storm-2561</strong> (SEO-poisoned downloads), <strong>SesameOp</strong> backdoor (OpenAI API as C2), <strong>Tycoon2FA</strong> (phishing-as-a-service). Key insight: <strong>Cyber Risk = Business Risk</strong> — each new AI workload presents potential entry points for attackers if left unsecured.</p>
+      </div>
+      <div class="ts-block ts-question">
+        <div class="ts-label">❓ Threat Awareness Check</div>
+        <p>&ldquo;Has your security team discussed AI-specific threats like prompt injection or shadow AI? Do you have visibility into what AI tools employees are already using?&rdquo;</p>
+        <div class="ts-intent"><strong>Intent:</strong> Assess awareness of AI-era threats. Most teams haven't considered these yet — the gap reveals where ISD AI Security Services can add immediate value.</div>
+      </div>
+      <div class="ts-block ts-question">
+        <div class="ts-label">❓ Incident &amp; Impact Probe</div>
+        <p>&ldquo;In the past 12 months, has your organization experienced any security incidents — phishing, ransomware, data exposure — that impacted business operations or customer trust?&rdquo;</p>
+        <div class="ts-intent"><strong>Intent:</strong> Uncover pain points and real-world impact. Recent incidents create urgency and executive sponsorship for investment. Handle sensitively — this builds rapport if discussed respectfully.</div>
+      </div>
+      <div class="ts-block ts-question">
+        <div class="ts-label">❓ Shadow AI Discovery</div>
+        <p>&ldquo;Do you know how many employees are using ChatGPT, Gemini, or other AI tools outside of your IT-approved environment?&rdquo;</p>
+        <div class="ts-intent"><strong>Intent:</strong> Shadow AI is almost universal and often surprises leadership. The answer highlights data leakage risk and the need for Defender for Cloud Apps + Purview AI Hub.</div>
+      </div>
+      <div class="ts-block ts-transition">
+        <div class="ts-label">➡️ Transition</div>
+        <p>&ldquo;So the question becomes: where do you start? Let me share the five priority areas we've identified across 55+ enterprise engagements.&rdquo;</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ts-section">
+    <button class="ts-toggle" data-ts="3">
+      <span class="ts-num">04</span>
+      <span class="ts-title">Security Above All Else (5 Pillars)</span>
+      <span class="ts-time">⏱ 8 min</span>
+      <span class="ts-chev">▾</span>
+    </button>
+    <div class="ts-content" id="ts-c-3">
+      <div class="ts-block ts-opening">
+        <div class="ts-label">🌟 Opening</div>
+        <p>&ldquo;Based on Microsoft's own Zero Trust journey and ISD's customer engagements, we recommend focusing on five priority domains, ranked by impact and readiness. Let me walk through each one — I'll show you a supporting slide for each area and explain both the technology and how ISD helps customers implement it.&rdquo;</p>
+      </div>
+      <div class="ts-block ts-key">
+        <div class="ts-label">💡 Pillar Overview — Quick Reference</div>
+        <ul>
+          <li><strong>🔑 Identity &amp; Access</strong>: ~75% of cloud breaches stem from identity flaws. Start with MFA, Conditional Access, PIM. Don't forget <em>workload &amp; AI agent identities</em></li>
+          <li><strong>☁️ Cloud Security</strong>: AI workloads on Azure need Defender for Cloud, security benchmarks, AI-specific threat modeling, multi-cloud posture management, and ransomware resilience</li>
+          <li><strong>📊 Data Security</strong>: 80% of orgs cite data loss as top AI concern. Purview for classification, DLP, AI Hub for Copilot governance. <em>Copilot readiness = data readiness</em></li>
+          <li><strong>🤖 AI Security</strong>: Secure the AI layer itself — red teaming, content safety, prompt shields, agentic AI governance. EU AI Act, NIST AI RMF, ISO/IEC 42001 compliance</li>
+          <li><strong>🎯 Modern SecOps</strong>: Sentinel + Defender XDR + Security Copilot. AI-powered SOC can triage incidents 10× faster. SIEM migration opportunity. Exposure management for shadow AI</li>
+        </ul>
+      </div>
+
+      <!-- ===== PILLAR 1: Identity & Access Management ===== -->
+      <div class="ts-block ts-opening">
+        <div class="ts-label">🔑 Pillar 1 — Identity &amp; Access Management</div>
+        <p>&ldquo;The most impactful area. Nearly <strong>75% of cloud breaches</strong> stem from identity flaws — excessive privileges, missing MFA, outdated keys. Traditional perimeters have disappeared. Identity <em>is</em> the new security perimeter — for humans <em>and</em> AI agents.&rdquo;</p>
+      </div>
+      <div class="ts-block ts-slide">
+        <div class="ts-label">🖼️ Slide — AI Agent Identity</div>
+        <div class="ts-slide-ref">
+          <img src="images/slide60.png" class="ts-slide-thumb" alt="AI Agent Identity">
+          <div class="ts-slide-info">
+            <div class="ts-slide-name">AI Agent Identity</div>
+            <p class="ts-slide-desc">Shows how every AI agent needs an identity: discovery, governance, authentication &amp; authorization.</p>
+            <p class="ts-slide-talk">&ldquo;Let me show you this slide. Every AI agent acting in your environment needs a managed identity — just like a human user. As you can see, there are three layers: <strong>discovery</strong> (know what agents exist), <strong>governance</strong> (who approved them, what can they access), and <strong>authentication &amp; authorization</strong> (credential-free, least-privilege). Without this structure, you have invisible actors with potentially unlimited access.&rdquo;</p>
+          </div>
+        </div>
+      </div>
+      <div class="ts-block ts-key">
+        <div class="ts-label">💡 1-1. Entra ID (Azure AD) — Cloud-Native Identity Foundation</div>
+        <p>&ldquo;<strong>Microsoft Entra ID</strong> is the cloud-native identity platform replacing on-premises Active Directory — single sign-on across Microsoft 365, Azure, and thousands of SaaS apps with built-in access reviews and entitlement management. Migration from legacy AD is the foundational move everything else builds on.&rdquo;</p>
+        <div class="ts-intent"><strong>ISD Engagement:</strong> Plan and execute AD-to-Entra ID migration with hybrid coexistence. Configure identity governance, access reviews, and entitlement workflows.</div>
+      </div>
+      <div class="ts-block ts-key">
+        <div class="ts-label">💡 1-2. Passwordless MFA — Eliminate the #1 Attack Vector</div>
+        <p>&ldquo;<strong>Phishing-resistant MFA</strong> — FIDO2 security keys, Windows Hello for Business, Authenticator passkeys — eliminates password-based attacks entirely. Combined with Conditional Access, this <strong>reduces identity compromise risk by over 99%</strong>. Immediate, measurable ROI.&rdquo;</p>
+        <div class="ts-intent"><strong>ISD Engagement:</strong> Plan phased passwordless rollout. Configure Conditional Access enforcing phishing-resistant methods.</div>
+      </div>
+      <div class="ts-block ts-key">
+        <div class="ts-label">💡 1-3. Conditional Access &amp; Privileged Identity Management (PIM)</div>
+        <p>&ldquo;<strong>Conditional Access</strong> is your real-time policy engine — access decisions based on user risk, device compliance, location, and app sensitivity. <strong>PIM</strong> adds just-in-time, time-bound elevation — no standing admin access. Combined with <strong>Managed Identities</strong> and <strong>Azure Key Vault</strong>, you eliminate hard-coded credentials and permanent admin accounts.&rdquo;</p>
+        <div class="ts-intent"><strong>ISD Engagement:</strong> Design Conditional Access policies tailored to risk profile. Eliminate standing privileges with PIM. Remove hard-coded credentials via Managed Identities and Key Vault.</div>
+      </div>
+      <div class="ts-block ts-key">
+        <div class="ts-label">💡 1-4. Workload &amp; AI Agent Identity — The Critical Blind Spot</div>
+        <p>&ldquo;This is the blind spot. <strong>AI agents are digital employees</strong> — each needing the same governance as a human user. <strong>Entra Workload ID</strong> provides lifecycle management, <strong>Managed Identities</strong> enable credential-free auth, <strong>Workload Identity Federation</strong> establishes cross-cloud trust without shared secrets. If you have 100 AI agents with service accounts and hard-coded API keys, each is an ungoverned identity — that must change <em>before</em> you scale AI.&rdquo;</p>
+        <div class="ts-intent"><strong>ISD Engagement:</strong> Map all service principals and AI agent credentials. Eliminate hard-coded secrets via Managed Identities. Implement least-privilege for AI agents.</div>
+      </div>
+      <div class="ts-block ts-tip">
+        <div class="ts-label">💬 Pillar 1 Impact</div>
+        <p><strong>Over 99% reduction in identity compromise risk.</strong> Identity is the fastest, highest-ROI starting point — tools already in E5, measurable impact is immediate.</p>
+      </div>
+      <div class="ts-block ts-transition">
+        <div class="ts-label">➡️ Transition</div>
+        <p>&ldquo;With identities secured, let's move to the infrastructure those identities access.&rdquo;</p>
+      </div>
+
+      <!-- ===== PILLAR 2: Cloud & Infrastructure Security ===== -->
+      <div class="ts-block ts-opening">
+        <div class="ts-label">☁️ Pillar 2 — Cloud &amp; Infrastructure Security</div>
+        <p>&ldquo;Now the cloud layer. Organizations rapidly spin up AI resources — GPU clusters, AI Foundry endpoints, model deployments — without strong cloud security posture. This creates two risk categories: traditional misconfigurations and AI-specific threats.&rdquo;</p>
+      </div>
+      <div class="ts-block ts-slide">
+        <div class="ts-label">🖼️ Slide — Zero Trust for AI</div>
+        <div class="ts-slide-ref">
+          <img src="images/slide18.png" class="ts-slide-thumb" alt="Zero Trust for AI">
+          <div class="ts-slide-info">
+            <div class="ts-slide-name">Zero Trust for AI</div>
+            <p class="ts-slide-desc">Illustrates implementing Zero Trust strategy for secure AI adoption: verify explicitly, least privilege, assume breach.</p>
+            <p class="ts-slide-talk">&ldquo;Here's how we think about cloud security for AI. Zero Trust isn't just about the network — it extends to every AI workload. As you can see, the three pillars apply directly: <strong>verify explicitly</strong> every request from users and AI agents, <strong>enforce least privilege</strong> so no workload has more access than needed, and <strong>assume breach</strong> so your architecture limits blast radius when something goes wrong. Let me show you how this translates to specific capabilities.&rdquo;</p>
+          </div>
+        </div>
+      </div>
+      <div class="ts-block ts-key">
+        <div class="ts-label">💡 2-1. Traditional Cloud Risk — Misconfigurations &amp; Multi-Cloud</div>
+        <p>&ldquo;<strong>Defender for Cloud</strong> provides unified CSPM and threat protection across Azure, AWS, and GCP. It assesses subscriptions against the <strong>Azure Security Benchmark</strong> and <strong>CIS Controls</strong> with continuous compliance monitoring. The most common quick wins: publicly exposed storage accounts, overly permissive RBAC, and unmanaged tenants.&rdquo;</p>
+        <div class="ts-intent"><strong>ISD Engagement:</strong> Assess posture against benchmarks. Remediate misconfigurations and deploy Defender for Cloud with continuous compliance dashboards.</div>
+      </div>
+      <div class="ts-block ts-key">
+        <div class="ts-label">💡 2-2. AI-Specific Risks — Prompt Injection, Model Tampering, Data Contamination</div>
+        <p>&ldquo;AI workloads bring entirely new risks. <strong>Azure AI Content Safety</strong> filters prompt injection, harmful content, and jailbreaks in real time. <strong>Azure OpenAI</strong> is isolated via <strong>Private Link</strong> — no public endpoint exposure. <strong>AI Foundry</strong> has built-in model deployment guardrails. Content safety filters and network isolation are the minimum baseline for production AI.&rdquo;</p>
+        <div class="ts-intent"><strong>ISD Engagement:</strong> Deploy AI Content Safety filters. Implement network isolation for Azure OpenAI and AI Foundry. Conduct AI workload threat modeling.</div>
+      </div>
+      <div class="ts-block ts-key">
+        <div class="ts-label">💡 2-3. Endpoint Security &amp; Device Trust</div>
+        <p>&ldquo;<strong>Intune</strong> enforces device compliance — encryption, patching, jailbreak detection. <strong>Defender for Endpoint</strong> provides EDR with AI-powered threat detection. Conditional Access gates resource access on device health. Especially critical for developer workstations with elevated access to training data and model infrastructure.&rdquo;</p>
+        <div class="ts-intent"><strong>ISD Engagement:</strong> Deploy device compliance policies. Harden AI dev workstations. Integrate endpoint telemetry into Sentinel.</div>
+      </div>
+      <div class="ts-block ts-key">
+        <div class="ts-label">💡 2-4. Network Security &amp; ZTNA — Replace Legacy VPN</div>
+        <p>&ldquo;<strong>Entra Private Access</strong> replaces legacy VPN with identity-aware, per-app Zero Trust Network Access. <strong>Entra Internet Access</strong> provides cloud-delivered Secure Web Gateway. <strong>Private Link</strong> for Azure OpenAI and AI Foundry eliminates public endpoints. If you're still on VPN, you're giving full network-level access instead of app-level access.&rdquo;</p>
+        <div class="ts-intent"><strong>ISD Engagement:</strong> Design network segmentation for AI environments. Configure Private Link. Migrate from legacy VPN to ZTNA.</div>
+      </div>
+      <div class="ts-block ts-key">
+        <div class="ts-label">💡 2-5. Security Posture Management (CSPM) — Measure &amp; Improve</div>
+        <p>&ldquo;<strong>Secure Score</strong> quantifies your posture — a single number across identity, device, data, app, and infrastructure. <strong>Defender CSPM</strong> goes deeper with attack path analysis and cloud security graph — showing not just <em>what's</em> misconfigured, but <em>how an attacker would exploit it</em>. We use Secure Score as the baseline for every ISD engagement.&rdquo;</p>
+        <div class="ts-intent"><strong>ISD Engagement:</strong> Establish measurable baseline. Identify and execute highest-impact quick wins. Set up automated compliance dashboards.</div>
+      </div>
+      <div class="ts-block ts-key">
+        <div class="ts-label">💡 2-6. Ransomware Resilience — Immutable Backups &amp; Recovery</div>
+        <p>&ldquo;Ransomware is up 3.5× year over year, and attackers target backups first. <strong>Azure Backup with immutable vaults</strong> prevents deletion or encryption of backups. <strong>Soft-delete and versioning</strong> protect critical storage. <strong>Azure Site Recovery</strong> orchestrates failover. For AI workloads, this means protecting model checkpoints, training data, and versioned artifacts.&rdquo;</p>
+        <div class="ts-intent"><strong>ISD Engagement:</strong> Implement immutable backup vaults. Configure training data immutability. Build ransomware-specific response playbooks.</div>
+      </div>
+      <div class="ts-block ts-tip">
+        <div class="ts-label">💬 Pillar 2 Best Practice</div>
+        <p><strong>SecDevOps:</strong> Gated release pipelines with integrated security scans. Security gates in CI/CD prevent vulnerable AI models from reaching production.</p>
+      </div>
+      <div class="ts-block ts-transition">
+        <div class="ts-label">➡️ Transition</div>
+        <p>&ldquo;Infrastructure protected — now let's address the data it contains.&rdquo;</p>
+      </div>
+
+      <!-- ===== PILLAR 3: Data Security and Privacy ===== -->
+      <div class="ts-block ts-opening">
+        <div class="ts-label">📊 Pillar 3 — Data Security and Privacy</div>
+        <p>&ldquo;The data layer — for many customers, the most urgent pillar. AI systems connecting to multiple data sources create new exposure paths. <strong>80% of organizations</strong> cite data loss as their top AI concern, and <strong>over half of breaches stem from insider risks</strong>. This is where Copilot readiness lives.&rdquo;</p>
+      </div>
+      <div class="ts-block ts-slide">
+        <div class="ts-label">🖼️ Slide — Data Protection for AI Agents</div>
+        <div class="ts-slide-ref">
+          <img src="images/slide63.png" class="ts-slide-thumb" alt="Data Protection for AI Agents">
+          <div class="ts-slide-info">
+            <div class="ts-slide-name">Data Protection for AI Agents</div>
+            <p class="ts-slide-desc">Shows how Microsoft Purview protects sensitive data in AI agents and prevents leakage via automated workflows.</p>
+            <p class="ts-slide-talk">&ldquo;This slide is crucial — it shows why data protection is different in the AI era. When Copilot or your custom agents process data, they inherit whatever permissions exist in your environment. If an employee has access to a SharePoint site with sensitive financial data, so does Copilot. <strong>Purview</strong> ensures sensitive data is classified, labeled, and protected — even when AI is the one accessing it. Let me break down the four key areas.&rdquo;</p>
+          </div>
+        </div>
+      </div>
+      <div class="ts-block ts-key">
+        <div class="ts-label">💡 3-1. Discovery, Classification &amp; DLP — Know Your Data</div>
+        <p>&ldquo;<strong>Microsoft Purview</strong> provides auto-discovery and classification across M365, Azure, multi-cloud, and on-premises. <strong>Sensitivity labels</strong> follow data everywhere — emails, documents, chats, AI-generated outputs. <strong>DLP policies</strong> extend to AI prompts and Copilot interactions. The <strong>Data Map</strong> gives full visibility into where sensitive data resides. Any gap in classification becomes an exposure risk when AI processes it.&rdquo;</p>
+        <div class="ts-intent"><strong>ISD Engagement:</strong> Deploy sensitivity labels and auto-labeling. Configure DLP for AI prompts, Copilot, and generative AI outputs.</div>
+      </div>
+      <div class="ts-block ts-key">
+        <div class="ts-label">💡 3-2. Insider Risk Management — Detect Before Data Leaves</div>
+        <p>&ldquo;Over half of breaches stem from insider risks. <strong>Purview Insider Risk Management</strong> uses ML to detect anomalous data access and risky AI usage — correlating signals across email, Teams, SharePoint, and endpoints. With AI tools, insider risk takes new forms: employees summarizing confidential docs in ChatGPT, or Copilot prompts pulling sensitive data into shared contexts.&rdquo;</p>
+        <div class="ts-intent"><strong>ISD Engagement:</strong> Configure insider risk policies for data handling and AI usage patterns. Set up exfiltration detection and investigation workflows.</div>
+      </div>
+      <div class="ts-block ts-key">
+        <div class="ts-label">💡 3-3. Regulatory Compliance — 800+ Regulations</div>
+        <p>&ldquo;<strong>Purview Compliance Manager</strong> covers <strong>800+ regulations</strong> — GDPR, HIPAA, SOC 2, ISO 27001, <strong>EU AI Act</strong> — with automated evidence collection and compliance scoring. <strong>Azure Audit logs</strong> and <strong>Purview eDiscovery</strong> ensure forensic readiness. With AI-specific regulations now in force, early compliance planning avoids costly remediation later.&rdquo;</p>
+        <div class="ts-intent"><strong>ISD Engagement:</strong> Configure compliance assessments mapped to regulatory requirements. Implement automated evidence collection and audit dashboards.</div>
+      </div>
+      <div class="ts-block ts-key">
+        <div class="ts-label">💡 3-4. Copilot Readiness &amp; Data Oversharing — The #1 Deployment Risk</div>
+        <p>&ldquo;<em>Will Copilot surface documents users shouldn't see?</em> For most organizations, yes. M365 Copilot amplifies existing permission gaps at machine speed. <strong>SharePoint Advanced Management</strong> provides oversharing reports, <strong>Restricted SharePoint Search</strong> limits discovery, <strong>Purview sensitivity labels</strong> protect AI-accessed content, and <strong>DLP rules scoped to Copilot</strong> prevent leakage. <strong>Copilot readiness = data readiness</strong> — audit permissions and configure DLP <em>before</em> rollout, not after.&rdquo;</p>
+        <div class="ts-intent"><strong>ISD Engagement:</strong> Conduct Copilot Readiness assessment. Run permission analytics and deploy auto-labeling before rollout.</div>
+      </div>
+      <div class="ts-block ts-tip">
+        <div class="ts-label">💬 Pillar 3 Key Message</div>
+        <p>For customers planning Copilot, the Data Security engagement is the critical prerequisite — without it, Copilot becomes a data exposure amplifier.</p>
+      </div>
+      <div class="ts-block ts-transition">
+        <div class="ts-label">➡️ Transition</div>
+        <p>&ldquo;Data is classified and protected. Now, how do we govern the AI that processes it?&rdquo;</p>
+      </div>
+
+      <!-- ===== PILLAR 4: AI Security and Governance ===== -->
+      <div class="ts-block ts-opening">
+        <div class="ts-label">🤖 Pillar 4 — AI Security and Governance</div>
+        <p>&ldquo;Unique to the AI era. Prompt injection, model theft, adversarial attacks require <strong>proactive</strong> measures — reactive fixes are too late in production. The <strong>EU AI Act</strong>, <strong>NIST AI RMF</strong>, and <strong>ISO/IEC 42001</strong> are raising the governance bar.&rdquo;</p>
+      </div>
+      <div class="ts-block ts-slide">
+        <div class="ts-label">🖼️ Slide — Prompt Injection Protection</div>
+        <div class="ts-slide-ref">
+          <img src="images/slide57.png" class="ts-slide-thumb" alt="Prompt Injection Protection">
+          <div class="ts-slide-info">
+            <div class="ts-slide-name">Prompt Injection Protection</div>
+            <p class="ts-slide-desc">Demonstrates how Azure AI Content Safety protects AI against prompt injection attacks.</p>
+            <p class="ts-slide-talk">&ldquo;Prompt injection is the number-one AI-specific threat — and this slide shows exactly why. An attacker can embed malicious instructions in documents, emails, or web content that your AI agent processes. <strong>Azure AI Content Safety</strong> provides real-time prompt shields and content filtering to intercept these attacks before they reach your models. This is one of six key areas we address in this pillar.&rdquo;</p>
+          </div>
+        </div>
+      </div>
+      <div class="ts-block ts-key">
+        <div class="ts-label">💡 4-1. Threat Modeling — Secure by Design</div>
+        <p>&ldquo;Security starts at design. <strong>STRIDE</strong> extended for AI, the <strong>Adversarial ML Threat Matrix</strong> (with MITRE), and the <strong>Threat Modeling Tool</strong> map AI-specific attack surfaces — data pipelines, model endpoints, inference APIs — producing prioritized mitigations <em>before</em> code reaches production.&rdquo;</p>
+        <div class="ts-intent"><strong>ISD Engagement:</strong> Perform structured threat modeling for AI architecture. Produce prioritized mitigations before production deployment.</div>
+      </div>
+      <div class="ts-block ts-key">
+        <div class="ts-label">💡 4-2. AI Red Teaming — Battle-Tested Against 100+ GenAI Products</div>
+        <p>&ldquo;Microsoft's dedicated <strong>AI Red Team</strong> has tested over <strong>100 generative AI products</strong>. Those methodologies — documented in <em>'Lessons from Red Teaming 100 GenAI Products'</em> — are directly applied by ISD. <strong>Azure AI Content Safety</strong> automates detection of jailbreaks and harmful outputs. If you're deploying GenAI in production, you need to know if it can be exploited.&rdquo;</p>
+        <div class="ts-intent"><strong>ISD Engagement:</strong> Apply AI red team methodologies to customer deployments. Test for prompt injection, jailbreaks, and data exfiltration. Provide ongoing red team exercises.</div>
+      </div>
+      <div class="ts-block ts-key">
+        <div class="ts-label">💡 4-3. Governance Frameworks — Responsible AI &amp; Regulatory Compliance</div>
+        <p>&ldquo;Aligned with the <strong>EU AI Act</strong>, <strong>NIST AI RMF</strong>, and <strong>ISO/IEC 42001</strong>. <strong>Azure AI Foundry</strong> provides managed model deployment with built-in governance. The key questions: who approves models for production? What happens with unexpected outputs? How do you demonstrate compliance? The EU AI Act is in effect — enforcement is starting.&rdquo;</p>
+        <div class="ts-intent"><strong>ISD Engagement:</strong> Build governance frameworks with accountability structures and risk classification. Establish model registries, approval workflows, and audit trails.</div>
+      </div>
+      <div class="ts-block ts-key">
+        <div class="ts-label">💡 4-4. Secure Dev Workflows — Security in CI/CD</div>
+        <p>&ldquo;<strong>GitHub Advanced Security</strong> for dependency scanning, secret detection, and code scanning. <strong>Azure DevOps gated pipelines</strong> add security checkpoints. The <strong>Microsoft SDL</strong> is extended for AI. No model reaches production without passing security gates — model validation, container hardening, and pre-deployment red team gates, all automated.&rdquo;</p>
+        <div class="ts-intent"><strong>ISD Engagement:</strong> Implement automated security scanning in CI/CD for AI workloads. Establish security quality gates for production deployment.</div>
+      </div>
+      <div class="ts-block ts-key">
+        <div class="ts-label">💡 4-5. Agentic AI Governance — Controlling Autonomous Agents</div>
+        <p>&ldquo;Autonomous agents need <strong>permission boundaries</strong>, <strong>action controls</strong>, and <strong>human-in-the-loop guardrails</strong>. <strong>Copilot Studio</strong> has built-in DLP connector policies. <strong>Power Platform governance</strong> provides environment isolation. <strong>AutoGen</strong> and <strong>Semantic Kernel</strong> have extensible security hooks. Full <strong>audit logging</strong> tracks every agent action. Without governance, agentic AI becomes a liability.&rdquo;</p>
+        <div class="ts-intent"><strong>ISD Engagement:</strong> Establish agent permission boundaries and human-in-the-loop checkpoints. Build monitoring and audit frameworks for agent lifecycle.</div>
+      </div>
+      <div class="ts-block ts-key">
+        <div class="ts-label">💡 4-6. AI Supply Chain Security — Trust Your Dependencies</div>
+        <p>&ldquo;AI models depend on OSS libraries, pre-trained weights, and external datasets — each a potential attack vector. <strong>GitHub Advanced Security</strong> with <strong>Dependabot</strong> auto-patches vulnerabilities. <strong>Container image signing</strong> (Notation/ORAS) verifies provenance. <strong>SBOM</strong> generation is extended to include ML model cards and dataset lineage.&rdquo;</p>
+        <div class="ts-intent"><strong>ISD Engagement:</strong> Integrate vulnerability scanning into AI pipelines. Implement model provenance tracking and ML-extended SBOMs.</div>
+      </div>
+      <div class="ts-block ts-tip">
+        <div class="ts-label">💬 Pillar 4 Value</div>
+        <p><strong>Reduced risk</strong> before production. <strong>Regulatory compliance</strong> including the EU AI Act. <strong>Operational confidence</strong> to innovate securely. This pillar turns &ldquo;we want to use AI&rdquo; into &ldquo;we can use AI safely.&rdquo;</p>
+      </div>
+      <div class="ts-block ts-transition">
+        <div class="ts-label">➡️ Transition</div>
+        <p>&ldquo;Governance in place — the final piece is detecting and responding to threats in real time.&rdquo;</p>
+      </div>
+
+      <!-- ===== PILLAR 5: AI SOC / XDR ===== -->
+      <div class="ts-block ts-opening">
+        <div class="ts-label">🎯 Pillar 5 — AI SOC / XDR</div>
+        <p>&ldquo;Where everything comes together operationally. AI delivers massive impact in the SOC — but <em>greatest</em> impact after strong foundations in identity, cloud, data, and AI governance. This pillar builds on everything else.&rdquo;</p>
+      </div>
+      <div class="ts-block ts-slide">
+        <div class="ts-label">🖼️ Slide — Legacy vs. AI-Era Security</div>
+        <div class="ts-slide-ref">
+          <img src="images/slide19.png" class="ts-slide-thumb" alt="Legacy vs. AI-Era Security">
+          <div class="ts-slide-info">
+            <div class="ts-slide-name">Legacy vs. AI-Era Security</div>
+            <p class="ts-slide-desc">Compares legacy security operations versus the modern AI-augmented SOC.</p>
+            <p class="ts-slide-talk">&ldquo;This slide tells the story perfectly. On the left, you see the legacy SOC — drowning in alerts, manually triaging, and constantly behind. On the right, the AI-augmented SOC: <strong>Sentinel</strong> as the SIEM, <strong>Defender XDR</strong> for unified detection, and <strong>Security Copilot</strong> enabling analysts to investigate at machine speed. The difference is dramatic — let me show you each component and how they work together.&rdquo;</p>
+          </div>
+        </div>
+      </div>
+      <div class="ts-block ts-key">
+        <div class="ts-label">💡 5-1. Microsoft Defender XDR — Unified Detection &amp; Response</div>
+        <p>&ldquo;<strong>Defender XDR</strong> provides unified detection and response across endpoints, identities, email, cloud apps, and IoT/OT. The differentiator: <strong>automated incident correlation</strong> — identity compromise → lateral movement → data exfiltration, all connected automatically. Result: <strong>over 70% reduction in breach probability</strong> and <strong>20%+ TCO savings</strong> vs. multi-vendor stacks.&rdquo;</p>
+        <div class="ts-intent"><strong>ISD Engagement:</strong> Consolidate fragmented tooling onto Defender XDR. Configure automated response playbooks and alert prioritization.</div>
+      </div>
+      <div class="ts-block ts-key">
+        <div class="ts-label">💡 5-2. Microsoft Sentinel — Cloud-Native SIEM</div>
+        <p>&ldquo;<strong>Microsoft Sentinel</strong> — cloud-native SIEM with <strong>300+ data connectors</strong>, <strong>AI-powered analytics</strong>, <strong>KQL hunting queries</strong>, and <strong>Logic Apps</strong> for automated response. For AI workloads, Sentinel ingests Azure AI logs, Copilot audit trails, and AI telemetry — visibility into AI-specific threats that legacy SIEMs can't provide.&rdquo;</p>
+        <div class="ts-intent"><strong>ISD Engagement:</strong> Design custom analytics rules and SOAR playbooks. Ingest AI-specific telemetry. Migrate from legacy SIEM with optimized cost management.</div>
+      </div>
+      <div class="ts-block ts-key">
+        <div class="ts-label">💡 5-3. Security Copilot — AI-Augmented SOC Operations</div>
+        <p>&ldquo;<strong>Security Copilot</strong> — generative AI for the SOC. Natural language investigation, automatic KQL generation, alert chain summaries, executive-ready reports. Embedded across Defender XDR, Sentinel, Intune, and Entra. Tier 1 analysts go from manual triage to reviewing AI-generated summaries — faster MTTR, reduced burnout, scalable operations.&rdquo;</p>
+        <div class="ts-intent"><strong>ISD Engagement:</strong> Integrate Security Copilot into SOC workflows. Develop custom AI agents for repetitive triage. Redesign analyst roles for AI-augmented operations.</div>
+      </div>
+      <div class="ts-block ts-key">
+        <div class="ts-label">💡 5-4. Security Exposure Management — Find It Before Attackers Do</div>
+        <p>&ldquo;<strong>Security Exposure Management</strong> — unified attack surface view with all assets mapped in a single graph. <strong>EASM</strong> discovers internet-facing assets continuously. <strong>Attack path analysis</strong> shows how vulnerabilities chain to reach critical assets. For AI: shadow deployments, exposed API endpoints, forgotten dev environments — EASM finds them before attackers do.&rdquo;</p>
+        <div class="ts-intent"><strong>ISD Engagement:</strong> Map AI-specific attack paths and shadow AI. Feed exposure data into Sentinel for proactive threat hunting.</div>
+      </div>
+      <div class="ts-block ts-key">
+        <div class="ts-label">💡 5-5. IoT/OT Security — Critical Infrastructure Protection</div>
+        <p>&ldquo;<strong>Defender for IoT</strong> — agentless network detection for OT environments. Discovers ICS/SCADA inventory, detects anomalies, alerts on known threats. IT/OT/AI convergence creates new attack paths — a compromised IoT sensor could be the entry point into cloud AI workloads. Integrating OT telemetry into Sentinel provides unified visibility.&rdquo;</p>
+        <div class="ts-intent"><strong>ISD Engagement:</strong> Integrate IoT telemetry into Sentinel. Build OT-specific response playbooks. Segment IT, OT, and AI networks.</div>
+      </div>
+      <div class="ts-block ts-tip">
+        <div class="ts-label">💬 Seller Tip</div>
+        <p>Don't try to cover all 5 pillars in depth — focus on the 2–3 that resonate most with this customer. Expand the pillar panels on screen to show details interactively.</p>
+      </div>
+      <div class="ts-block ts-question">
+        <div class="ts-label">❓ Priority &amp; Pain Point Discovery</div>
+        <p>&ldquo;Which of these five areas feels most urgent for your organization right now? Where are you seeing the biggest gaps as you scale AI?&rdquo;</p>
+        <div class="ts-intent"><strong>Intent:</strong> Let the customer self-select their pain points. Their answer directly maps to ISD offerings and determines where to focus the remaining conversation and follow-up proposal.</div>
+      </div>
+      <div class="ts-block ts-question">
+        <div class="ts-label">❓ Identity Deep-Dive</div>
+        <p>&ldquo;How are you managing identities for non-human workloads today — service accounts, API keys, and AI agent identities? Each AI agent is essentially a digital employee that needs the same identity governance as a human user. Is there a governance process for those?&rdquo;</p>
+        <div class="ts-intent"><strong>Intent:</strong> Workload identity is the blind spot most organizations miss. AI agents with elevated privileges are the fastest-growing ungoverned attack surface. If they don't have an answer, this is a strong entry point for Entra Workload ID and Identity Modernization.</div>
+      </div>
+      <div class="ts-block ts-question">
+        <div class="ts-label">❓ Data Oversharing Probe</div>
+        <p>&ldquo;When you deploy Copilot, are you confident it won't surface sensitive documents that users shouldn't see? Have you audited your SharePoint and OneDrive permissions recently? Copilot readiness is really data readiness — 80% of organizations tell us data loss is their top AI concern.&rdquo;</p>
+        <div class="ts-intent"><strong>Intent:</strong> This is the &ldquo;Copilot readiness&rdquo; question that consistently uncovers massive oversharing risks. Almost every customer says no, which creates immediate demand for Purview + SAM. Organizations must audit permissions, apply sensitivity labels, and configure DLP <em>before</em> Copilot rollout.</div>
+      </div>
+      <div class="ts-block ts-question">
+        <div class="ts-label">❓ SOC Capacity Probe</div>
+        <p>&ldquo;How is your SOC handling alert volume today? Are your analysts spending more time on triage than investigation? Are you considering SIEM modernization?&rdquo;</p>
+        <div class="ts-intent"><strong>Intent:</strong> SOC burnout and legacy SIEM cost are common pain points. This opens the door for Modern SecOps (Sentinel + XDR + Security Copilot) and potential SIEM migration.</div>
+      </div>
+      <div class="ts-block ts-transition">
+        <div class="ts-label">➡️ Transition</div>
+        <p>&ldquo;You don't need to solve everything at once. Let me show you our recommended phased approach.&rdquo;</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ts-section">
+    <button class="ts-toggle" data-ts="4">
+      <span class="ts-num">05</span>
+      <span class="ts-title">3 Horizons Roadmap</span>
+      <span class="ts-time">⏱ 3 min</span>
+      <span class="ts-chev">▾</span>
+    </button>
+    <div class="ts-content" id="ts-c-4">
+      <div class="ts-block ts-opening">
+        <div class="ts-label">🌟 Opening</div>
+        <p>&ldquo;We recommend a three-horizon approach that aligns with budget cycles, change capacity, and your AI maturity.&rdquo;</p>
+      </div>
+      <div class="ts-block ts-key">
+        <div class="ts-label">💡 Key Messages — 3 Horizons Summary</div>
+        <ul>
+          <li><strong>H1 (Now–6 months) — Quick Wins:</strong> Focus on urgent gaps and enable safe AI experimentation</li>
+          <li><strong>H2 (6–18 months) — Build &amp; Integrate:</strong> Expand security controls and integrate AI into enterprise security posture</li>
+          <li><strong>H3 (18+ months) — Optimize &amp; Automate:</strong> Achieve the "Frontier" Security state with advanced automation and AI-driven defenses</li>
+          <li>Each horizon delivers measurable outcomes and builds on the previous one</li>
+        </ul>
+      </div>
+      <div class="ts-block ts-key">
+        <div class="ts-label">💡 H1 Detailed Breakdown — Quick Wins</div>
+        <ul>
+          <li>Implement MFA and conditional access for all identities</li>
+          <li>Apply basic DLP policies for AI tools (e.g., Copilot) to prevent accidental data leakage</li>
+          <li>Introduce sensitive data discovery with Microsoft Purview</li>
+          <li>Establish AI usage guidelines and enable Azure OpenAI content filters</li>
+        </ul>
+        <p style="margin-top:6px; color:var(--ms-green); font-size:0.82rem;">✅ Outcome: Trust &amp; confidence built</p>
+      </div>
+      <div class="ts-block ts-key">
+        <div class="ts-label">💡 H2 Detailed Breakdown — Build &amp; Integrate</div>
+        <ul>
+          <li>Roll out Microsoft Defender and Sentinel across identity, data &amp; cloud workloads</li>
+          <li>Continue Purview deployment — extend labeling/DLP to AI agents and custom GPT models</li>
+          <li>Enforce Zero Trust policies on critical cloud apps and AI services</li>
+          <li>Introduce DevSecOps for AI models — gated pipelines and vulnerability scans</li>
+        </ul>
+        <p style="margin-top:6px; color:var(--ms-green); font-size:0.82rem;">✅ Outcome: Foundation for AI adoption</p>
+      </div>
+      <div class="ts-block ts-key">
+        <div class="ts-label">💡 H3 Detailed Breakdown — Optimize &amp; Automate</div>
+        <ul>
+          <li>Automate compliance tracking across 800+ global regulations using Purview and Azure Audit</li>
+          <li>Enable AI-driven threat analytics in SOC — integrate Security Copilot for predictive insights</li>
+          <li>Implement continuous access reviews and automated policy tuning</li>
+          <li>Conduct AI-powered red teaming to validate resilience of generative AI systems</li>
+        </ul>
+        <p style="margin-top:6px; color:var(--ms-green); font-size:0.82rem;">✅ Outcome: AI at scale — Frontier Firm</p>
+      </div>
+      <div class="ts-block ts-key">
+        <div class="ts-label">💡 Workstream Swim-Lanes Across Horizons</div>
+        <ul>
+          <li><strong>🔑 Identity:</strong> H1 (MFA, Conditional Access) → H2 (PIM, Workload ID) → H3 (Continuous access reviews)</li>
+          <li><strong>☁️ Cloud:</strong> H1 (Security baseline) → H2 (Defender for Cloud, multi-cloud posture) → H3 (Automated remediation)</li>
+          <li><strong>🗄️ Data:</strong> H1 (Discovery, basic DLP) → H2 (Purview labeling for AI, Insider Risk) → H3 (Automated compliance)</li>
+          <li><strong>🤖 AI Gov:</strong> H2 (Threat modeling, governance frameworks) → H3 (AI red teaming, agentic AI governance)</li>
+          <li><strong>🛡️ SOC/XDR:</strong> H2 (Sentinel deployment, Defender XDR) → H3 (Security Copilot, autonomous defense)</li>
+        </ul>
+      </div>
+      <div class="ts-block ts-tip">
+        <div class="ts-label">💬 Customer-Specific Plan</div>
+        <p>ISD uses the 3-horizon model in customer conversations to develop a <strong>customer-specific plan</strong> that is split into phases and workstreams, delivering security modernization iteratively with value at each step.</p>
+      </div>
+      <div class="ts-block ts-tip">
+        <div class="ts-label">💬 Seller Tip</div>
+        <p>Map ISD offerings to each horizon: Identity Modernization → H1, Cloud Security → H1–H2, Data Security → H2, AI Security → H2, Modern SecOps → H2–H3.</p>
+      </div>
+      <div class="ts-block ts-question">
+        <div class="ts-label">❓ Budget &amp; Timeline Reality Check</div>
+        <p>&ldquo;What does your planning cycle look like? Are there budget windows or compliance deadlines we should align to? Is there a board-level mandate for cybersecurity improvement?&rdquo;</p>
+        <div class="ts-intent"><strong>Intent:</strong> Understand fiscal constraints and urgency drivers. Board mandates or regulatory deadlines compress timelines and justify ISD engagement. Align H1 quick wins to their next budget window.</div>
+      </div>
+      <div class="ts-block ts-question">
+        <div class="ts-label">❓ Quick Win Appetite</div>
+        <p>&ldquo;If you could fix one security gap in the next 90 days that would make AI adoption safer, what would it be?&rdquo;</p>
+        <div class="ts-intent"><strong>Intent:</strong> Identify the &ldquo;H1 quick win&rdquo; the customer will commit to first. This becomes the initial project scope and lands ISD in the account with a fast, high-value deliverable.</div>
+      </div>
+      <div class="ts-block ts-transition">
+        <div class="ts-label">➡️ Transition</div>
+        <p>&ldquo;This isn't theoretical — let me show you a real customer who followed this exact journey.&rdquo;</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ts-section">
+    <button class="ts-toggle" data-ts="5">
+      <span class="ts-num">06</span>
+      <span class="ts-title">Case Study: Kantar</span>
+      <span class="ts-time">⏱ 2 min</span>
+      <span class="ts-chev">▾</span>
+    </button>
+    <div class="ts-content" id="ts-c-5">
+      <div class="ts-block ts-opening">
+        <div class="ts-label">🌟 Opening</div>
+        <p>&ldquo;Let me share a real customer story that illustrates everything we've been discussing. Kantar is one of the world's largest data, insights, and consulting companies — over 25,000 employees across 90+ markets. Their security transformation journey with ISD is one of our most compelling proof points.&rdquo;</p>
+      </div>
+
+      <div class="ts-block ts-key">
+        <div class="ts-label">💡 Why Kantar Is a Winning Reference Story</div>
+        <ul>
+          <li><strong>Relatable starting point:</strong> Kantar had the exact same challenges most enterprises face — fragmented multi-vendor security tools, legacy on-prem identity, no unified visibility, and an ambitious AI roadmap blocked by security gaps</li>
+          <li><strong>Clear before/after narrative:</strong> From &ldquo;we can't trust our security posture&rdquo; to &ldquo;Secure &amp; Compliant by Default&rdquo; in 18 months — a story every CISO and CTO wants to hear</li>
+          <li><strong>Full-stack Microsoft play:</strong> Entra ID, Defender for Cloud, Purview, Sentinel, and Security Copilot — the entire E5 Security + AI security portfolio deployed and running</li>
+        </ul>
+      </div>
+
+      <div class="ts-block ts-key">
+        <div class="ts-label">💡 Engagement Phases — Structured Deliverables</div>
+        <ul>
+          <li><strong>Phase 1: Assessment &amp; Foundation (Months 1–4):</strong> 🔑 Identity Modernization, 🔐 Entra ID Migration, 📊 Security Posture Baseline, ☁️ Azure Subscription Audit</li>
+          <li><strong>Phase 2: Build &amp; Harden (Months 5–12):</strong> 🛡️ Defender for Cloud Rollout, 🏷️ Purview DLP &amp; Classification, 🔒 Zero Trust Enforcement, 📊 Sentinel SIEM Deployment</li>
+          <li><strong>Phase 3: AI Security &amp; Innovation (Months 13–18):</strong> 🤖 AI Security Framework, 🔴 AI Red Teaming, 📜 AI Governance Policies, 🤖 Security Copilot Integration</li>
+        </ul>
+      </div>
+
+      <div class="ts-block ts-key">
+        <div class="ts-label">💡 Pillar Timeline Across Engagement</div>
+        <ul>
+          <li><strong>🔑 Identity:</strong> Months 1–6 — Entra ID, MFA, PIM</li>
+          <li><strong>☁️ Cloud:</strong> Months 1–12 — 300+ subscriptions secured</li>
+          <li><strong>🗄️ Data:</strong> Months 5–14 — Purview DLP &amp; Classification</li>
+          <li><strong>🤖 AI Gov:</strong> Months 13–18 — 7 GenAI use cases</li>
+          <li><strong>🛡️ SOC:</strong> Months 10–18 — Sentinel + Security Copilot</li>
+        </ul>
+      </div>
+
+      <div class="ts-block ts-key">
+        <div class="ts-label">💡 Sales Appeal Points — Deal Mechanics</div>
+        <ul>
+          <li><strong>Land &amp; Expand pattern:</strong> Started with Identity Modernization (Phase 1, 4 months) — a focused, fast-value engagement. Expanded to full-stack security (Phase 2–3) once trust was built. This is the ISD growth play in action</li>
+          <li><strong>18-month strategic engagement:</strong> Not a one-off project — a multi-phase, recurring relationship. Each phase delivered measurable outcomes that justified the next investment</li>
+          <li><strong>300+ Azure subscriptions secured:</strong> Scale matters. This demonstrates ISD's ability to handle enterprise-grade complexity, not just small PoCs</li>
+          <li><strong>Vendor consolidation ROI:</strong> Kantar retired multiple point solutions (legacy SIEM, third-party DLP, disconnected identity tools) and consolidated onto the Microsoft Security stack — reducing licensing costs, operational overhead, and integration complexity</li>
+          <li><strong>AI as the growth lever:</strong> Phase 3 (AI Security Framework + AI Red Teaming + Governance) was the natural extension — security transformation unlocked 7 GenAI use cases, making security an <em>enabler</em> of innovation, not a blocker</li>
+        </ul>
+      </div>
+
+      <div class="ts-block ts-tip">
+        <div class="ts-label">💬 Competitive Displacement Angle</div>
+        <p>&ldquo;Kantar was using a mix of CrowdStrike, Splunk, and legacy identity systems. By consolidating onto the Microsoft Security stack, they reduced tool sprawl, simplified operations, and gained <strong>cross-signal correlation</strong> that was impossible with disconnected point solutions. This is a powerful message when your customer is running 5+ security vendors.&rdquo;</p>
+      </div>
+
+      <div class="ts-block ts-tip">
+        <div class="ts-label">💬 How to Pitch the Phases</div>
+        <p>Present Phase 1 (Identity Modernization, 4 months) as the <strong>low-risk entry point</strong>: fast value, clear ROI, builds executive confidence. Then position Phases 2–3 as the expansion path. This mirrors the 3 Horizons framework — H1 quick win → H2 build → H3 innovate. If the customer is hesitant about a large commitment, say: &ldquo;Kantar started with identity — just like we're suggesting for you.&rdquo;</p>
+      </div>
+
+      <div class="ts-block ts-tip">
+        <div class="ts-label">💬 Industry Adaptation</div>
+        <p>Tailor the story to your customer's context:</p>
+        <ul style="margin:0.4rem 0 0 1.2rem; font-size:0.92rem; line-height:1.6;">
+          <li><strong>FSI / Healthcare:</strong> Emphasize compliance outcomes — &ldquo;Kantar achieved Secure &amp; Compliant by Default, similar to what regulators expect from you&rdquo;</li>
+          <li><strong>Manufacturing / Retail:</strong> Emphasize scale and OT — &ldquo;300+ subscriptions across 90 markets — comparable to your multi-site environment&rdquo;</li>
+          <li><strong>Tech / SaaS:</strong> Emphasize AI innovation speed — &ldquo;7 GenAI use cases launched safely — imagine your product team moving that fast&rdquo;</li>
+        </ul>
+      </div>
+
+      <div class="ts-block ts-question">
+        <div class="ts-label">❓ Relevance &amp; Self-Identification</div>
+        <p>&ldquo;Does Kantar's starting point — fragmented security, legacy tools, ambitious AI roadmap — sound familiar? What's the biggest similarity you see with your situation?&rdquo;</p>
+        <div class="ts-intent"><strong>Intent:</strong> Get the customer to say &ldquo;that sounds like us.&rdquo; Self-identification is the strongest buying signal. Once they see themselves in Kantar's story, the ISD engagement becomes the logical next step.</div>
+      </div>
+
+      <div class="ts-block ts-question">
+        <div class="ts-label">❓ Vendor Consolidation Probe</div>
+        <p>&ldquo;How many security vendors are you managing today? What would it mean for your team if you could consolidate to a unified platform with cross-signal intelligence?&rdquo;</p>
+        <div class="ts-intent"><strong>Intent:</strong> Quantify tool sprawl and its cost. Most enterprises run 60–80 security tools. When they state their number, you can frame vendor consolidation as both a cost savings and an effectiveness win — key budget justification.</div>
+      </div>
+
+      <div class="ts-block ts-question">
+        <div class="ts-label">❓ Phase 1 Commitment Test</div>
+        <p>&ldquo;Kantar started with Identity Modernization as a 4-month quick win. If we started there with your organization, who would need to sponsor that initiative?&rdquo;</p>
+        <div class="ts-intent"><strong>Intent:</strong> Transition from story to action. Asking &ldquo;who would sponsor&rdquo; surfaces the decision-maker and signals commitment. This is a soft close — if they name a sponsor, you have a deal path.</div>
+      </div>
+
+      <div class="ts-block ts-question">
+        <div class="ts-label">❓ Outcome Expectations</div>
+        <p>&ldquo;If you could achieve one measurable security outcome in the next 6–12 months, what would success look like for your team?&rdquo;</p>
+        <div class="ts-intent"><strong>Intent:</strong> Define success criteria early. Their answer becomes the KPI for the ISD engagement proposal — making the deal tangible, measurable, and easier to close.</div>
+      </div>
+
+      <div class="ts-block ts-tip">
+        <div class="ts-label">💬 Outcome Callout</div>
+        <p>Kantar now operates with a <strong>Secure and Compliant by Default</strong> posture, supporting <strong>7 GenAI use cases</strong> with continuous monitoring and optimization. Their journey illustrates how ISD delivers foundational security modernization that enables business to scale responsible AI innovation.</p>
+      </div>
+
+      <div class="ts-block ts-transition">
+        <div class="ts-label">➡️ Transition</div>
+        <p>&ldquo;Kantar's journey proves this isn't theoretical — it's happening in production at scale. So what should your first step be? Let me wrap up with our recommendations.&rdquo;</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ts-section">
+    <button class="ts-toggle" data-ts="6">
+      <span class="ts-num">07</span>
+      <span class="ts-title">Conclusion &amp; Close</span>
+      <span class="ts-time">⏱ 3 min</span>
+      <span class="ts-chev">▾</span>
+    </button>
+    <div class="ts-content" id="ts-c-6">
+      <div class="ts-block ts-opening">
+        <div class="ts-label">🌟 Closing Message</div>
+        <p>&ldquo;The key mindset shift is this: instead of 'security to defend,' embrace <strong>'security to drive progress.'</strong> Security is what lets you move fast with confidence.&rdquo;</p>
+      </div>
+      <div class="ts-block ts-key">
+        <div class="ts-label">💡 3 Recommended Next Steps</div>
+        <ul>
+          <li><strong>Step 1 — Engage ISD Security Early:</strong> Engage an ISD Security architect early via <strong>Custom Solutioning Deal Shaping Support Request</strong>. As part of the pursuit, propose a <strong>Frontier Security Strategy Session</strong> to assess where the customer is on their security and AI journey. ISD can tailor the 3-horizon plan to the customer's context and develop an actionable roadmap</li>
+          <li><strong>Step 2 — Bring the Customer's Cyber Team Into AI Discussions:</strong> Ensure you bring the customer's Cyber team into AI/Frontier discussions <strong>as soon as</strong> the customer starts identifying use-cases. Include the <strong>CISO, cloud architects, and AI leads</strong> to ensure security is embedded into the AI strategy from the start — not bolted on later</li>
+          <li><strong>Step 3 — Security to Drive Progress:</strong> By transforming the approach from &ldquo;security to defend&rdquo; to &ldquo;<strong>security to drive progress</strong>,&rdquo; we open the door to the full potential of AI — enabling businesses to grow with confidence and truly become Frontier Firms</li>
+        </ul>
+      </div>
+      <div class="ts-block ts-key">
+        <div class="ts-label">💡 Seller Actions</div>
+        <ul>
+          <li><strong>Step 4</strong>: Use the <em>Deal Finder</em> and <em>Quick Assessment</em> tools to qualify and size the opportunity</li>
+        </ul>
+      </div>
+      <div class="ts-block ts-tip">
+        <div class="ts-label">💬 Mindset Shift Callout</div>
+        <p>Instead of &ldquo;security to defend,&rdquo; embrace <strong>&ldquo;security to drive progress.&rdquo;</strong> This approach lets businesses grow with confidence, adapt quickly, and truly become &ldquo;Frontier Firms.&rdquo;</p>
+      </div>
+
+      <div class="ts-block ts-tip">
+        <div class="ts-label">💬 Seller Tip — Choose Your Close</div>
+        <p>Below are two closing patterns. Use <strong>Pattern A</strong> when the customer has clearly expressed interest in a specific area. Use <strong>Pattern B</strong> when they seem interested but need more structure to decide — the Assessment tool does the heavy lifting.</p>
+      </div>
+
+      <div class="ts-block ts-pattern">
+        <div class="ts-pattern-badge pattern-a">Pattern A — Direct Close</div>
+        <div class="ts-label">❓ &ldquo;Which Area First?&rdquo;</div>
+        <p>&ldquo;Based on everything we've discussed today — Identity, Cloud Security, Data Protection, AI Governance, and Modern SecOps — which area feels like the right starting point for your organization? We can set up a focused <strong>Frontier Security Strategy Session</strong> with our ISD Security Architect team to go deeper on that specific domain.&rdquo;</p>
+        <div class="ts-intent"><strong>When to use:</strong> The customer has mentioned specific pain points during the conversation (e.g., &ldquo;our identity is a mess&rdquo; or &ldquo;we're worried about Copilot data exposure&rdquo;). This gives them ownership of the next step and creates a clear follow-up action.</div>
+      </div>
+
+      <div class="ts-block ts-pattern">
+        <div class="ts-pattern-badge pattern-b">Pattern B — Assessment-Led Close</div>
+        <div class="ts-label">❓ &ldquo;Let's Measure Where You Stand&rdquo;</div>
+        <p>&ldquo;If you're not sure which area to prioritize first, we have a quick assessment tool that can help. It takes about 5 minutes, covers all five security domains, and gives you a visual radar chart of where you are today versus where you need to be. Would you like to walk through it together right now?&rdquo;</p>
+        <div class="ts-intent"><strong>When to use:</strong> The customer is interested but hasn't pinpointed a specific priority, or you're talking to a broader group and need consensus. The Assessment (a) gives the customer a tangible takeaway, (b) generates data you can use in the follow-up proposal, and (c) naturally leads to a Frontier Security Strategy Session based on the results.</div>
+        <p style="margin-top: 12px; font-size: 0.82rem; color: var(--ms-light-blue);">💡 <strong>Pro tip:</strong> If presenting live, open the Assessment in a separate tab and walk through it together on-screen. This creates engagement and lets the customer see their results in real time.</p>
+      </div>
+
+      <div class="ts-block ts-tip">
+        <div class="ts-label">💬 CTA — Ready to Secure Your AI Future?</div>
+        <p>&ldquo;Take the next step toward becoming a Frontier Firm — start with a quick assessment or schedule a strategy session with a Microsoft Security Architect.&rdquo; Point the customer to the Assessment tool and the Roadmap view on screen.</p>
+      </div>
+
+      <div class="ts-block ts-question">
+        <div class="ts-label">❓ Stakeholder Expansion</div>
+        <p>&ldquo;Who else from your team should be in the next conversation? We'd love to include your CISO, cloud architects, and AI leads to make it actionable.&rdquo;</p>
+        <div class="ts-intent"><strong>Intent:</strong> Expand the deal by broadening the stakeholder group. Including CISO + AI leads in the next session increases deal size and ensures multi-domain engagement across ISD offerings.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ts-footer-note">
+    <p>📝 <strong>Total presentation time:</strong> ~25 minutes (adjust by expanding/collapsing sections)<br>
+    💡 <strong>Pro tip:</strong> Keep Section 04 interactive — open pillar panels live based on customer interest</p>
+  </div>
+
+</div>
+
+<script>
+document.querySelectorAll('.ts-toggle').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const idx = btn.dataset.ts;
+    const content = document.getElementById('ts-c-' + idx);
+    content.classList.toggle('open');
+    btn.classList.toggle('open');
+  });
+});
+</script>
+</body>
+</html>
