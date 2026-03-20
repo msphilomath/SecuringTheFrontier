@@ -39,9 +39,11 @@
     .header-brand{display:flex;align-items:center;gap:12px}
     .header-brand svg{width:24px;height:24px}
     .header-brand span{font-size:1rem;font-weight:600}
-    .header-nav{display:flex;gap:20px}
+    .header-nav{display:flex;gap:20px;align-items:center}
     .header-nav a{font-size:.85rem;color:var(--text-secondary);transition:color var(--transition-fast)}
     .header-nav a:hover{color:var(--ms-light-blue);text-decoration:none}
+    .lang-flag{font-size:1.3rem;cursor:pointer;text-decoration:none;transition:transform .15s ease;display:inline-flex;align-items:center}
+    .lang-flag:hover{transform:scale(1.2);text-decoration:none}
 
     .page{max-width:880px;margin:0 auto;padding:40px 24px 80px}
 
@@ -173,8 +175,9 @@
     <span>ISD Security — Deal Qualification</span>
   </div>
   <nav class="header-nav">
-    <a href="Securing the Frontier.html">← Briefing</a>
+    <a href="index.html">← Briefing</a>
     <a href="assessment.html">Quick Assessment</a>
+    <a href="deal-qualification-ja.html" class="lang-flag" title="日本語版">🇯🇵</a>
   </nav>
 </header>
 

@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Microsoft Security Stack for Generative AI</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a2a3a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .infographic {
+            width: 1280px;
+            max-width: 100%;
+            background: linear-gradient(160deg, #d6eaf0 0%, #bdd8e6 30%, #a8ccd8 60%, #c2dce6 100%);
+            border-radius: 0;
+            overflow: hidden;
+            box-shadow: 0 12px 48px rgba(0,0,0,0.25);
+            position: relative;
+        }
+
+        /* Decorative background patterns */
+        .infographic::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: 
+                radial-gradient(circle at 15% 85%, rgba(0,120,212,0.06) 0%, transparent 40%),
+                radial-gradient(circle at 85% 20%, rgba(0,183,195,0.06) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(0,99,177,0.03) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .infographic > * { position: relative; z-index: 1; }
+
+        /* ── Header ── */
+        .header {
+            background: linear-gradient(135deg, #0a1628 0%, #142d4c 50%, #0a1f36 100%);
+            color: white;
+            padding: 36px 50px 32px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(ellipse at 50% 120%, rgba(0,120,212,0.15) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .header h1 {
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            line-height: 1.3;
+            text-transform: uppercase;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .header h2 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-top: 6px;
+            color: #50e6ff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        /* ── Main Layout ── */
+        .main-content {
+            display: grid;
+            grid-template-columns: 380px 200px 1fr;
+            gap: 0;
+            padding: 24px 30px 16px 30px;
+            position: relative;
+        }
+
+        /* ── Sidebar vertical label ── */
+        .sidebar-label {
+            position: absolute;
+            left: 6px;
+            top: 50%;
+            transform: translateY(-50%) rotate(-90deg);
+            font-size: 11px;
+            font-weight: 800;
+            color: #004578;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            opacity: 0.5;
+            z-index: 2;
+        }
+
+        /* ── Left Column: Layer Cards ── */
+        .layers-column {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding-right: 12px;
+        }
+
+        .layer-card {
+            border-radius: 14px;
+            padding: 16px 18px;
+            color: white;
+            min-height: 100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.15);
+            transition: transform 0.2s;
+        }
+
+        .layer-card::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .layer-card .layer-title-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 7px;
+        }
+
+        .layer-card .layer-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.25);
+            backdrop-filter: blur(4px);
+            font-weight: 900;
+            font-size: 16px;
+            margin-right: 10px;
+            flex-shrink: 0;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+
+        .layer-card .layer-title {
+            font-size: 16px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .layer-card ul {
+            list-style: none;
+            padding-left: 42px;
+        }
+
+        .layer-card ul li {
+            font-size: 12.5px;
+            font-weight: 600;
+            margin-bottom: 2px;
+            opacity: 0.95;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.15);
+        }
+
+        .layer-card ul li::before {
+            content: "•";
+            margin-right: 6px;
+            font-weight: 900;
+        }
+
+        .layer-5 { background: linear-gradient(135deg, #00a5b5 0%, #008a94 50%, #007580 100%); }
+        .layer-4 { background: linear-gradient(135deg, #0091ea 0%, #0078d4 50%, #006bc1 100%); }
+        .layer-3 { background: linear-gradient(135deg, #0078d4 0%, #0063b1 50%, #005299 100%); }
+        .layer-2 { background: linear-gradient(135deg, #0063b1 0%, #004e8c 50%, #004578 100%); }
+        .layer-1 { background: linear-gradient(135deg, #004578 0%, #003560 50%, #002848 100%); }
+
+        /* ── Center Column: 3D Tower ── */
+        .tower-column {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding-top: 8px;
+            position: relative;
+        }
+
+        /* Trust Shield at top */
+        .trust-shield {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 10px;
+            position: relative;
+            filter: drop-shadow(0 6px 16px rgba(0,120,212,0.35));
+        }
+
+        /* 3D Tower Blocks */
+        .tower-block {
+            width: 140px;
+            height: 80px;
+            margin-bottom: 12px;
+            position: relative;
+            perspective: 400px;
+        }
+
+        .tower-face-front {
+            width: 120px;
+            height: 70px;
+            border-radius: 8px;
+            position: absolute;
+            left: 10px;
+            top: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .tower-face-top {
+            width: 120px;
+            height: 16px;
+            position: absolute;
+            left: 14px;
+            top: -6px;
+            border-radius: 4px 4px 0 0;
+            transform: skewX(-10deg);
+            opacity: 0.7;
+        }
+
+        .tower-face-right {
+            width: 16px;
+            height: 70px;
+            position: absolute;
+            right: 6px;
+            top: 0;
+            border-radius: 0 8px 8px 0;
+            opacity: 0.5;
+        }
+
+        .tower-icon {
+            font-size: 32px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+
+        .tb-5 .tower-face-front { background: linear-gradient(180deg, #00c4d4, #00a5b5); }
+        .tb-5 .tower-face-top { background: #00d4e6; }
+        .tb-5 .tower-face-right { background: #008a94; }
+
+        .tb-4 .tower-face-front { background: linear-gradient(180deg, #00a1fa, #0091ea); }
+        .tb-4 .tower-face-top { background: #40b8ff; }
+        .tb-4 .tower-face-right { background: #0078d4; }
+
+        .tb-3 .tower-face-front { background: linear-gradient(180deg, #0088e4, #0078d4); }
+        .tb-3 .tower-face-top { background: #2899e8; }
+        .tb-3 .tower-face-right { background: #0063b1; }
+
+        .tb-2 .tower-face-front { background: linear-gradient(180deg, #0073c1, #0063b1); }
+        .tb-2 .tower-face-top { background: #1a83cc; }
+        .tb-2 .tower-face-right { background: #004e8c; }
+
+        .tb-1 .tower-face-front { background: linear-gradient(180deg, #005588, #004578); }
+        .tb-1 .tower-face-top { background: #006699; }
+        .tb-1 .tower-face-right { background: #003560; }
+
+        /* ── Right Column: Icon Flows ── */
+        .icons-column {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding-left: 12px;
+        }
+
+        .icon-row {
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: nowrap;
+        }
+
+        .icon-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+
+        .icon-card {
+            width: 64px;
+            height: 64px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.6);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .icon-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 50%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.3) 0%, transparent 100%);
+            border-radius: 14px 14px 0 0;
+            pointer-events: none;
+        }
+
+        .icon-label {
+            font-size: 9.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #1a3a52;
+            text-align: center;
+            max-width: 80px;
+            letter-spacing: 0.3px;
+            line-height: 1.2;
+        }
+
+        .ic-blue { background: linear-gradient(135deg, #e8f4ff, #d0e8ff); color: #0078d4; }
+        .ic-green { background: linear-gradient(135deg, #eafaea, #d4f0d4); color: #107c10; }
+        .ic-purple { background: linear-gradient(135deg, #f4eaff, #e8d6ff); color: #5c2d91; }
+        .ic-teal { background: linear-gradient(135deg, #e4f8f8, #ccf0f0); color: #008272; }
+        .ic-orange { background: linear-gradient(135deg, #fff6ea, #ffe8cc); color: #d83b01; }
+        .ic-red { background: linear-gradient(135deg, #ffecec, #ffd6d6); color: #d13438; }
+        .ic-dark { background: linear-gradient(135deg, #e0ecf4, #ccdce8); color: #004578; }
+
+        /* SVG arrow connectors */
+        .flow-arrow {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .flow-arrow svg {
+            width: 36px;
+            height: 20px;
+        }
+
+        .check-badge {
+            width: 26px;
+            height: 26px;
+            background: #107c10;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 15px;
+            box-shadow: 0 2px 6px rgba(16,124,16,0.3);
+        }
+
+        .block-badge {
+            width: 26px;
+            height: 26px;
+            background: #d13438;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 14px;
+            box-shadow: 0 2px 6px rgba(209,52,56,0.3);
+        }
+
+        /* Badge icons inside icon-cards */
+        .badge-overlay {
+            position: absolute;
+            bottom: -3px;
+            right: -3px;
+            z-index: 2;
+        }
+
+        /* Compliance badges */
+        .compliance-badge {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .compliance-badge .badge-text {
+            font-size: 10px;
+            font-weight: 800;
+            color: white;
+            background: #004578;
+            padding: 2px 8px;
+            border-radius: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        /* ── Footer ── */
+        .footer {
+            background: linear-gradient(135deg, #0a1628 0%, #142d4c 100%);
+            color: white;
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .ms-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-grid {
+            display: grid;
+            grid-template-columns: 14px 14px;
+            gap: 2px;
+        }
+
+        .logo-grid span {
+            width: 14px;
+            height: 14px;
+            display: block;
+        }
+
+        .logo-grid .r { background: #f25022; }
+        .logo-grid .g { background: #7fba00; }
+        .logo-grid .b { background: #00a4ef; }
+        .logo-grid .y { background: #ffb900; }
+
+        .logo-text {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .tags {
+            font-size: 13px;
+            color: #50e6ff;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        /* Arrow animation */
+        @keyframes pulse-arrow {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        .animated-arrow {
+            animation: pulse-arrow 2s ease-in-out infinite;
+        }
+
+        /* Bi-directional arrows for Application Layer */
+        .bidir-arrow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .bidir-arrow svg {
+            width: 36px;
+            height: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="infographic">
+
+        <!-- ── Header ── -->
+        <div class="header">
+            <h1>The Microsoft Security Stack for Generative AI, Simplified.</h1>
+            <h2>Your Guide to Enterprise Trust in Azure OpenAI Service</h2>
+        </div>
+
+        <!-- ── Sidebar Label ── -->
+        <div class="sidebar-label">HIERARCHY OF TRUST IN AZURE OPENAI</div>
+
+        <!-- ── Main 3-Column Layout ── -->
+        <div class="main-content">
+
+            <!-- ═══ LEFT: Layer Cards ═══ -->
+            <div class="layers-column">
+                <!-- Layer 5 -->
+                <div class="layer-card layer-5">
+                    <div class="layer-title-row">
+                        <span class="layer-number">5</span>
+                        <span class="layer-title">Visibility</span>
+                    </div>
+                    <ul>
+                        <li>Real-Time Auditing (Azure Monitor)</li>
+                        <li>Threat Detection (Microsoft Sentinel)</li>
+                        <li>Comprehensive Diagnostic Logging</li>
+                    </ul>
+                </div>
+                <!-- Layer 4 -->
+                <div class="layer-card layer-4">
+                    <div class="layer-title-row">
+                        <span class="layer-number">4</span>
+                        <span class="layer-title">Application Layer</span>
+                    </div>
+                    <ul>
+                        <li>Azure AI Content Safety</li>
+                        <li>PII Filtering & Safety Checks</li>
+                        <li>Responsible AI Content Filters</li>
+                    </ul>
+                </div>
+                <!-- Layer 3 -->
+                <div class="layer-card layer-3">
+                    <div class="layer-title-row">
+                        <span class="layer-number">3</span>
+                        <span class="layer-title">Network & Compliance</span>
+                    </div>
+                    <ul>
+                        <li>Private Endpoints (Azure VNet)</li>
+                        <li>Automatic Compliance Matching (HIPAA, ISO, SOC, FedRAMP)</li>
+                    </ul>
+                </div>
+                <!-- Layer 2 -->
+                <div class="layer-card layer-2">
+                    <div class="layer-title-row">
+                        <span class="layer-number">2</span>
+                        <span class="layer-title">Identity & Access</span>
+                    </div>
+                    <ul>
+                        <li>Microsoft Entra ID Integration</li>
+                        <li>Azure RBAC & Managed Identities</li>
+                        <li>Token Management & Key Vault</li>
+                    </ul>
+                </div>
+                <!-- Layer 1 -->
+                <div class="layer-card layer-1">
+                    <div class="layer-title-row">
+                        <span class="layer-number">1</span>
+                        <span class="layer-title">Core Infrastructure</span>
+                    </div>
+                    <ul>
+                        <li>Azure Confidential Computing</li>
+                        <li>Isolated Data Storage & Processing</li>
+                        <li>Your Data Is Never Used for Model Training</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ═══ CENTER: 3D Tower ═══ -->
+            <div class="tower-column">
+                <!-- Trust Shield -->
+                <svg class="trust-shield" viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#0091ea"/>
+                            <stop offset="100%" style="stop-color:#004578"/>
+                        </linearGradient>
+                        <filter id="shieldShadow">
+                            <feDropShadow dx="0" dy="3" stdDeviation="4" flood-opacity="0.25"/>
+                        </filter>
+                    </defs>
+                    <path d="M50 5 L90 25 L90 55 Q90 85 50 105 Q10 85 10 55 L10 25 Z" fill="url(#shieldGrad)" filter="url(#shieldShadow)" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+                    <text x="50" y="48" text-anchor="middle" fill="white" font-size="11" font-weight="800" letter-spacing="3" font-family="Segoe UI">TRUST</text>
+                    <text x="50" y="68" text-anchor="middle" fill="#50e6ff" font-size="22">🛡️</text>
+                </svg>
+
+                <!-- Tower Block 5 -->
+                <div class="tower-block tb-5">
+                    <div class="tower-face-top"></div>
+                    <div class="tower-face-front"><span class="tower-icon">👁️</span></div>
+                    <div class="tower-face-right"></div>
+                </div>
+                <!-- Tower Block 4 -->
+                <div class="tower-block tb-4">
+                    <div class="tower-face-top"></div>
+                    <div class="tower-face-front"><span class="tower-icon">🛡️</span></div>
+                    <div class="tower-face-right"></div>
+                </div>
+                <!-- Tower Block 3 -->
+                <div class="tower-block tb-3">
+                    <div class="tower-face-top"></div>
+                    <div class="tower-face-front"><span class="tower-icon">🌐</span></div>
+                    <div class="tower-face-right"></div>
+                </div>
+                <!-- Tower Block 2 -->
+                <div class="tower-block tb-2">
+                    <div class="tower-face-top"></div>
+                    <div class="tower-face-front"><span class="tower-icon">🔐</span></div>
+                    <div class="tower-face-right"></div>
+                </div>
+                <!-- Tower Block 1 -->
+                <div class="tower-block tb-1">
+                    <div class="tower-face-top"></div>
+                    <div class="tower-face-front"><span class="tower-icon">🏗️</span></div>
+                    <div class="tower-face-right"></div>
+                </div>
+            </div>
+
+            <!-- ═══ RIGHT: Icon Flows ═══ -->
+            <div class="icons-column">
+
+                <!-- Row 5: Visibility -->
+                <div class="icon-row">
+                    <div class="flow-arrow animated-arrow">
+                        <svg viewBox="0 0 36 20"><path d="M2 10 L28 10" stroke="#00a5b5" stroke-width="2.5" fill="none"/><polygon points="28,5 36,10 28,15" fill="#00a5b5"/></svg>
+                    </div>
+                    <div class="icon-box">
+                        <div class="icon-card ic-blue">📊</div>
+                        <span class="icon-label">Azure Monitor</span>
+                    </div>
+                    <div class="icon-box">
+                        <div class="icon-card ic-purple">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="#5c2d91"><path d="M12 2L2 7v6c0 5.55 4.84 10.74 10 12 5.16-1.26 10-6.45 10-12V7L12 2zm-1 15l-4-4 1.41-1.41L11 14.17l5.59-5.59L18 10l-7 7z"/></svg>
+                        </div>
+                        <span class="icon-label">Microsoft Sentinel</span>
+                    </div>
+                    <div class="icon-box">
+                        <div class="icon-card ic-teal">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="#008272"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5L12 1zm0 3.9l5 2.22V11c0 3.87-2.55 7.36-5 8.9-2.45-1.54-5-5.03-5-8.9V7.12l5-2.22z"/></svg>
+                        </div>
+                        <span class="icon-label">Defender for Cloud</span>
+                    </div>
+                </div>
+
+                <!-- Row 4: Application Layer -->
+                <div class="icon-row">
+                    <div class="flow-arrow animated-arrow">
+                        <svg viewBox="0 0 36 20"><path d="M2 10 L28 10" stroke="#0091ea" stroke-width="2.5" fill="none"/><polygon points="28,5 36,10 28,15" fill="#0091ea"/></svg>
+                    </div>
+                    <div class="icon-box">
+                        <div class="icon-card ic-orange">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="#d83b01"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
+                        </div>
+                        <span class="icon-label">Content Safety</span>
+                    </div>
+                    <div class="flow-arrow animated-arrow">
+                        <svg viewBox="0 0 36 20"><path d="M2 10 L28 10" stroke="#0091ea" stroke-width="2.5" fill="none"/><polygon points="28,5 36,10 28,15" fill="#0091ea"/></svg>
+                    </div>
+                    <div class="icon-box">
+                        <div class="icon-card ic-red" style="position:relative;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="#d13438"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                        </div>
+                        <span class="icon-label">PII</span>
+                    </div>
+                    <div class="icon-box">
+                        <div class="icon-card ic-red">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="#d13438"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                        </div>
+                        <span class="icon-label">Toxic</span>
+                    </div>
+                </div>
+
+                <!-- Row 3: Network & Compliance -->
+                <div class="icon-row">
+                    <div class="flow-arrow animated-arrow">
+                        <svg viewBox="0 0 36 20"><path d="M2 10 L28 10" stroke="#0078d4" stroke-width="2.5" fill="none"/><polygon points="28,5 36,10 28,15" fill="#0078d4"/></svg>
+                    </div>
+                    <div class="icon-box">
+                        <div class="icon-card ic-dark">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="#004578"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                        </div>
+                        <span class="icon-label">Private Endpoint</span>
+                    </div>
+                    <div class="icon-box">
+                        <div class="icon-card ic-blue">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="#0078d4"><path d="M21 11c0-5.55-4.45-10-10-10S1 5.45 1 11c0 2.17.7 4.17 1.88 5.81L12 24l9.12-7.19A9.936 9.936 0 0023 11h-2zm-10 7l-5-5h3V8h4v5h3l-5 5z"/></svg>
+                        </div>
+                        <span class="icon-label">Azure OpenAI</span>
+                    </div>
+                    <div class="flow-arrow animated-arrow" style="margin-left: 4px;">
+                        <svg viewBox="0 0 36 20"><path d="M2 10 L28 10" stroke="#0078d4" stroke-width="2.5" fill="none"/><polygon points="28,5 36,10 28,15" fill="#0078d4"/></svg>
+                    </div>
+                    <div class="icon-box">
+                        <div class="compliance-badge">
+                            <div class="icon-card ic-green" style="width:48px;height:48px;font-size:11px;font-weight:800;color:#004578;">
+                                <div style="text-align:center;line-height:1.1"><small style="font-size:8px;color:#107c10;">✓</small><br>HIPAA</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="icon-box">
+                        <div class="compliance-badge">
+                            <div class="icon-card ic-green" style="width:48px;height:48px;font-size:11px;font-weight:800;color:#004578;">
+                                <div style="text-align:center;line-height:1.1"><small style="font-size:8px;color:#107c10;">✓</small><br>ISO<br><span style="font-size:9px;">27001</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="icon-box">
+                        <div class="compliance-badge">
+                            <div class="icon-card ic-green" style="width:48px;height:48px;font-size:11px;font-weight:800;color:#004578;">
+                                <div style="text-align:center;line-height:1.1"><small style="font-size:8px;color:#107c10;">✓</small><br>SOC 2</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 2: Identity & Access -->
+                <div class="icon-row">
+                    <div class="flow-arrow animated-arrow">
+                        <svg viewBox="0 0 36 20"><path d="M2 10 L28 10" stroke="#0063b1" stroke-width="2.5" fill="none"/><polygon points="28,5 36,10 28,15" fill="#0063b1"/></svg>
+                    </div>
+                    <div class="icon-box">
+                        <div class="icon-card ic-purple">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="#5c2d91"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+                        </div>
+                        <span class="icon-label">Entra ID</span>
+                    </div>
+                    <div class="icon-box">
+                        <div class="icon-card ic-blue">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="#0078d4"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                        </div>
+                        <span class="icon-label">RBAC</span>
+                    </div>
+                    <div class="icon-box">
+                        <div class="icon-card ic-teal">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="#008272"><path d="M12.65 10C11.83 7.67 9.61 6 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6c2.61 0 4.83-1.67 5.65-4H17v4h4v-4h2v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>
+                        </div>
+                        <span class="icon-label">Key Vault</span>
+                    </div>
+                    <div class="flow-arrow animated-arrow" style="margin-left:4px;">
+                        <svg viewBox="0 0 36 20"><path d="M2 10 L28 10" stroke="#0063b1" stroke-width="2.5" fill="none"/><polygon points="28,5 36,10 28,15" fill="#0063b1"/></svg>
+                    </div>
+                    <div class="icon-box">
+                        <div class="icon-card ic-blue">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="#0078d4"><path d="M9 11.75c-.69 0-1.25.56-1.25 1.25s.56 1.25 1.25 1.25 1.25-.56 1.25-1.25-.56-1.25-1.25-1.25zm6 0c-.69 0-1.25.56-1.25 1.25s.56 1.25 1.25 1.25 1.25-.56 1.25-1.25-.56-1.25-1.25-1.25zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8 0-.29.02-.58.05-.86 2.36-1.05 4.23-2.98 5.21-5.37C11.07 8.33 14.05 10 17.42 10c.78 0 1.53-.09 2.25-.26.21.71.33 1.47.33 2.26 0 4.41-3.59 8-8 8z"/></svg>
+                        </div>
+                        <span class="icon-label">Access Control</span>
+                    </div>
+                </div>
+
+                <!-- Row 1: Core Infrastructure -->
+                <div class="icon-row">
+                    <div class="flow-arrow animated-arrow">
+                        <svg viewBox="0 0 36 20"><path d="M2 10 L28 10" stroke="#004578" stroke-width="2.5" fill="none"/><polygon points="28,5 36,10 28,15" fill="#004578"/></svg>
+                    </div>
+                    <div class="icon-box">
+                        <div class="icon-card ic-dark">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="#004578"><path d="M2 20h20v-4H2v4zm2-3h2v2H4v-2zM2 4v4h20V4H2zm4 3H4V5h2v2zm-4 7h20v-4H2v4zm2-3h2v2H4v-2z"/></svg>
+                        </div>
+                        <span class="icon-label">Confidential Computing</span>
+                    </div>
+                    <div class="icon-box">
+                        <div class="icon-card ic-dark">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="#004578"><path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6 10H6v-2h8v2zm4-4H6v-2h12v2z"/></svg>
+                        </div>
+                        <span class="icon-label">Isolated Storage</span>
+                    </div>
+                    <div class="flow-arrow animated-arrow" style="margin-left:4px;">
+                        <svg viewBox="0 0 36 20"><path d="M2 10 L28 10" stroke="#004578" stroke-width="2.5" fill="none"/><polygon points="28,5 36,10 28,15" fill="#004578"/></svg>
+                    </div>
+                    <div class="icon-box">
+                        <div class="icon-card ic-green" style="position:relative;">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="#107c10"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                        </div>
+                        <span class="icon-label">No Training Use</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ── Footer ── -->
+        <div class="footer">
+            <div class="ms-logo">
+                <div class="logo-grid">
+                    <span class="r"></span><span class="g"></span>
+                    <span class="b"></span><span class="y"></span>
+                </div>
+                <span class="logo-text">Microsoft</span>
+            </div>
+            <div class="tags">
+                #AI  #AzureOpenAI  #CloudSecurity  #GenAI  #ResponsibleAI  #CyberDefense
+            </div>
+        </div>
+    </div>
+</body>
+</html>
